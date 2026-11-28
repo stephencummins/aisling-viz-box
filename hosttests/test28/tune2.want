@@ -1,0 +1,12 @@
+format 1 tracks 3 division 480
+0 0 tempo 500000
+0 1920 end
+1 0 name Channel 1
+1 0 90 60 100
+1 480 b0 123 0
+1 480 80 60 0
+1 1920 end
+2 0 name Channel 4
+2 0 93 61 100
+2 960 83 61 0
+2 1920 end
