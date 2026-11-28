@@ -209,7 +209,7 @@ first note.
   on the Mac, not on the card: `REC0001-76bpm.MID`.
 - **The timing:** channel 2's 92 sixteenths fit a steady 76.05 BPM, each within 3 ms of it (median 1.3 ms). How
   much of that is the FM-1 and how much the box isn't known.
-- Not yet tried: opening it in Ableton.
+- Not opened in Ableton. REC0002 was (below).
 
 ## The third build on the board (2026-11-28)
 
@@ -256,8 +256,13 @@ drifts from the grid by about 0.05%: some 15 ms over these 30 seconds. REC0001 w
 In the earlier session the card went back to the box without an eject on the Mac. The Mac then kept a mount it
 couldn't reach (`diskutil` hung on it) until it was ejected in Finder. Eject first.
 
-Not yet tried with this build: opening the files in Ableton. The key list's `q` line still has the second build's wording; left so the source
-matches the board.
+**Opened in Ableton Live 12** (Stephen, the same evening). REC0002, dragged into the Arrangement, came in as three
+MIDI tracks, "Channel 1" to "Channel 3": the Drone, the Sequence and the Lead. Skellig's Sequence 2 is at level 0
+and sends nothing, so there's no channel 4; the first track, the tempo, isn't a track in Live. The set's tempo
+became 76.00, from the file. Channel 2's clip runs 10 bars (38¼ beats, rounded up to a bar). In its piano roll, its
+figures keep the same place against the grid from bar 1 to bar 10: by eye, nothing drifts.
+
+The key list's `q` line still has the second build's wording; left so the source matches the board.
 
 ## The second build on the board (2026-11-28)
 
@@ -287,16 +292,17 @@ Nothing is committed.
 
 ## Untried, and what to look for
 
-Of the list below, only the REC tap and the timing have been tried, once each (see above):
+Of the list below, the REC tap, the timing, MIDI clock and Ableton have been tried, on two takes (see above). The
+rest haven't:
 
 - the REC tap and its status line (the line's other parts moved right to make room);
-- the timing of real playing (the files should line up with what was played, give or take a millisecond; one
-  26-second take: within 3 ms of a steady tempo);
-- MIDI clock: the one take had none at its first note, so it says 120. The second build takes the first reading
-  during the take, 3 seconds after the FM-1's Start at the soonest: untried;
+- the timing of real playing (the files should line up with what was played, give or take a millisecond; a
+  26-second take: within 3 ms of a steady tempo; a 30-second one: within 5.8 ms, median 0.6);
+- MIDI clock: the first take had none at its first note, so it says 120. The second build takes the first reading
+  during the take, 3 seconds after the FM-1's Start at the soonest: REC0002 says 76;
 - the card's write every 3 seconds (a sync takes tens of milliseconds and may show as a brief stutter in
   the landscape);
-- that Ableton opens the files and puts each layer on its own track;
+- that Ableton opens the files and puts each layer on its own track: it does, with the tempo (Live 12);
 - STOP, and the start-up making of a cut-short take, hold core 0 while the file is made: on a long take perhaps
   a second or two with the screen still;
 - the tempo is one reading in whole BPM (a mean over 3 seconds), so a clock a fraction of a BPM off puts a long
