@@ -1,6 +1,6 @@
-# AISLING Mór
+# VOXBOX
 
-AISLING Mór ("more", Irish for big: the big dream) is a small box that shows [AISLING](https://github.com/stephencummins/fm1-aisling) as a picture. A Waveshare
+VOXBOX (first called AISLING Mór, "more" in Irish: the big dream) is a small box that shows [AISLING](https://github.com/stephencummins/fm1-aisling) as a picture. A Waveshare
 RP2350-PiZero acts as USB host to an FM-1 running AISLING, reads its USB MIDI out (ch1 Drone, ch2 Sequence, ch3
 Lead, ch4 Sequence 2, plus clock) and paints a cut-down version of the web visualiser's landscape (Lead sky,
 Sequence 2 hills, Sequence fields, Drone bog) on an ELEGOO 3.5" SPI touch screen (ILI9486 + XPT2046) that plugs
@@ -12,13 +12,17 @@ code. Panel register values are written from the Ilitek ILI9486 datasheet, never
 
 ## Where it's up to
 
-**Test 7 (its 144 MHz build) is on the board.** It starts on the landscape with gamma FALLING and warmth 2, every
-power-up, at about 10 frames a second, and the strip's highlight follows the piece however it's chosen on the FM-1.
-A tap brings up the FM-1's own screen as a second page, and a finger dragged across one of its four knobs turns that
-knob on the FM-1 (AISLING 1.2 or later). The vellum ground still shows white on this panel: the panel squashes its
-brightest levels together, and neither warmth nor the top gamma fields fixed it.
+**Test 28 is the current build, and the first release:**
+[voxbox-28](https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-28). It has everything below: the
+landscape, the FM-1's own screen and knobs, the effects and the pad, the card's firmware shelf for the FM-1, and new
+in 28, a record button that writes the FM-1's MIDI to the card as a file a DAW opens. Two files, from the same code:
 
-How it was made, the parts and a ready-built `.uf2`: https://aisling.stephen8n.com/screen/
+| File | Clock | What it's for |
+|---|---|---|
+| `voxbox-28.uf2` | 144 MHz | The one to use. The touch screen only. Tried on the board 30 Nov 2026: a take of 40 notes saved as `REC0003.MID`. |
+| `voxbox-28-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. On the board since 28 Nov 2026. |
+
+How it was made, the parts and how to put it together: https://aisling.stephen8n.com/voxbox/
 
 | Folder | What it is |
 |---|---|
@@ -28,13 +32,17 @@ How it was made, the parts and a ready-built `.uf2`: https://aisling.stephen8n.c
 | `viz-test4/` | FALLING sent at every start-up, and a warmth on our side. |
 | `viz-test5/` | Twice as smooth (same pixels), a 144 MHz build, and the strip's piece in sync with the FM-1. |
 | `viz-test6/` | The FM-1's screen on the box, from what AISLING says to a screen reader. |
-| `viz-test7/` | Test 6, and the FM-1's four knobs turned by dragging on the box. **On the board.** |
+| `viz-test7/` | Test 6, and the FM-1's four knobs turned by dragging on the box. |
+| `viz-test8/` to `viz-test18/` | The picture turned, the effects, the pad, the card and its settings file, the look: each folder's README says what. |
 | `viz-test19/` | Test 18, and a firmware put on the FM-1 from the card's folder `FM1`. Checked on the Mac only. |
 | `viz-test20/` | Test 19 with the install made to work on an FM-1, the files' own names, MENU, quicker taps, and a landscape that answers a finger. |
 | `viz-test21/` | Test 20 with the install page's percentage made the write's own, and no false "ANSWERS AS" line. |
-| `viz-test22/` | Test 21 with the card page saying MOUNT ON MAC and UNMOUNT. **On the board.** |
+| `viz-test22/` | Test 21 with the card page saying MOUNT ON MAC and UNMOUNT. |
 | `viz-test23/` | Test 22, and in one build (`-DVIZ_HDMI=ON`, 252 MHz) a 640 x 480 test picture out of the mini-HDMI socket. Ran on the board 22 Nov 2026: the Arzopa showed it. |
-| `viz-test24/` | Test 23 with the landscape out of the HDMI socket in place of the test picture (320 x 120 points). **On the board** (22 Nov 2026). |
+| `viz-test24/` | Test 23 with the landscape out of the HDMI socket in place of the test picture (320 x 120 points). Ran on the board 22 Nov 2026. |
+| `viz-test25/` | Test 24 with the big picture kept going when the touch screen leaves the landscape. |
+| `viz-test26/` | Test 25 with a card lent to the Mac made to mount. |
+| `viz-test28/` | Test 26, and REC: the FM-1's MIDI recorded to the card as `MIDI/RECnnnn.MID`. **On the board; released as voxbox-28.** (Test 27, a clock, was dropped.) |
 | `hosttests/` | Host checks on the Mac (AddressSanitizer + UBSan): `hosttests/testN/run.sh`. |
 
 Each test's own README has what it does, what to look at, build, load and what to do if it goes wrong.
