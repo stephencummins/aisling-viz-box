@@ -12,15 +12,23 @@ code. Panel register values are written from the Ilitek ILI9486 datasheet, never
 
 ## Where it's up to
 
-**Test 28 is the current build, and the first release:**
-[voxbox-28](https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-28). It has everything below: the
-landscape, the FM-1's own screen and knobs, the effects and the pad, the card's firmware shelf for the FM-1, and new
-in 28, a record button that writes the FM-1's MIDI to the card as a file a DAW opens. Two files, from the same code:
+**Build 30 is the current release:**
+[voxbox-30](https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-30). It has everything in 28 (the
+landscape, the FM-1's own screen and knobs, the effects and the pad, the card's firmware shelf, the record button),
+and new in 29 and 30, **profiles**: a text file on the card, `PROFILES/<NAME>.TXT`, that tells the box how to talk to
+any firmware, not only AISLING. A profile says which MIDI channel the firmware listens on, which CCs its four faders,
+pad and switches send, which program changes the strip of eight sends, which channel paints which part of the
+landscape, and the page's colours. The box knows nothing about any firmware but what its profile says.
+
+The profiles in `viz-test30/PROFILES/` are examples, written from each firmware's own MIDI chart: h1, SLOOP, JIANT,
+Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, setBfree B3 Organ, fm1-dock and Zodiac.
+`TEMPLATE.TXT` documents every line for writing your own. Three files, from the same code:
 
 | File | Clock | What it's for |
 |---|---|---|
-| `voxbox-28.uf2` | 144 MHz | The one to use. The touch screen only. Tried on the board 30 Nov 2026: a take of 40 notes saved as `REC0003.MID`. |
-| `voxbox-28-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. On the board since 28 Nov 2026. |
+| `voxbox-30.uf2` | 144 MHz | The touch screen only. Host-checked; not yet tried on the board (RAM is close to the edge on this build: an out-of-memory panic at start-up would point there). For the board-tried file, use 28 or the HDMI build. |
+| `voxbox-30-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. On the board since 2 Dec 2026: h1 and SLOOP driven from their profiles. |
+| `voxbox-30-profiles.zip` | | The `PROFILES` folder: copy it to the card's top level. |
 
 How it was made, the parts and how to put it together: https://aisling.stephen8n.com/voxbox/
 
@@ -42,7 +50,9 @@ How it was made, the parts and how to put it together: https://aisling.stephen8n
 | `viz-test24/` | Test 23 with the landscape out of the HDMI socket in place of the test picture (320 x 120 points). Ran on the board 22 Nov 2026. |
 | `viz-test25/` | Test 24 with the big picture kept going when the touch screen leaves the landscape. |
 | `viz-test26/` | Test 25 with a card lent to the Mac made to mount. |
-| `viz-test28/` | Test 26, and REC: the FM-1's MIDI recorded to the card as `MIDI/RECnnnn.MID`. **On the board; released as voxbox-28.** (Test 27, a clock, was dropped.) |
+| `viz-test28/` | Test 26, and REC: the FM-1's MIDI recorded to the card as `MIDI/RECnnnn.MID`. Released as voxbox-28. (Test 27, a clock, was dropped.) |
+| `viz-test29/` | Test 28, and profiles: `PROFILES/*.TXT` on the card lets the box drive a firmware other than AISLING. First worked on the board with h1, 2 Dec 2026. |
+| `viz-test30/` | Test 29 with the controls page as four faders that follow the firmware, take its names from its screen reader and wear the profile's colours, and 13 example profiles. **On the board; released as voxbox-30.** |
 | `hosttests/` | Host checks on the Mac (AddressSanitizer + UBSan): `hosttests/testN/run.sh`. |
 
 Each test's own README has what it does, what to look at, build, load and what to do if it goes wrong.

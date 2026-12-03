@@ -1,0 +1,21 @@
+# Dinghy (zvenson/dinghy, GPL) by zvenson, the smallest FM-1 firmware to build on: a sine on top. Read from its
+# firmware/src (dinghy.c, kit_midi.h, kit_link.h), 0.6.1. Not one of the box's own: a silent profile.
+match = silent
+name = DINGHY
+
+# Its MIDI channel is OMNI by default: everything is heard. It takes only CC 1, 7 and 64 (and the panic), and
+# ignores Program Change, so two faders and no strip.
+channel = 1
+
+# VOLUME follows with GLO > SELECT > VIBE LINK = ON: then its MASTER knob sends CC 7 on channel 1.
+knob 1 = VOLUME, cc 7, start 127, follow
+knob 2 = VIBRATO, cc 1, start 0
+
+# The pad: vibrato across, volume up
+pad across = VIBRATO, cc 1
+pad up = VOLUME, cc 7
+
+effect 1 = SUSTAIN, cc 64, on 127, off 0
+
+# Colours after its own lilac
+theme = background #15111F, text #EEE8FA, accent #B48CFF, fader #2C2440

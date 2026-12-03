@@ -1,0 +1,28 @@
+# handy-1 (h1) by Jake Handy: github.com/jakehandy/h1 (MIT), read from its README and app/app.c (0.4.x).
+# h1 answers the screen reader's HELLO as "h1". It takes notes and CCs on any channel (or the one CHAN
+# on its MIDI page picks) and sends its notes, and its knobs as CC 20-23, out on channel 1 (or CHAN's).
+# h1 takes no program change: PRESETS on the FM-1 picks the instrument, so the strip has nothing.
+match = h1
+name = HANDY-1
+channel = 1
+
+# The four knobs are CC 20-23 on every instrument; their names change with it (HAUNT: FOG, DREAD,
+# SHIVER, DEPTH; PIP: ZAP, WOBBLE, SHAPE, CRUNCH ...). h1 says them to the reader as "HOME. FOG. DREAD.
+# SHIVER. DEPTH", and a knob's value after it stops ("FOG 42"), so the faders take both from there;
+# until it has said them they are KNOB 1-4. h1 shows its knobs 0-100, and sends them out as it turns
+# them, so the faders follow.
+names from reader = HOME
+knob 1 = KNOB 1, cc 20, follow, show 100
+knob 2 = KNOB 2, cc 21, follow, show 100
+knob 3 = KNOB 3, cc 22, follow, show 100
+knob 4 = KNOB 4, cc 23, follow, show 100
+
+# The pad: across turns knob 1, up turns knob 2, both at once (and their faders with them)
+pad across = KNOB 1, cc 20
+pad up = KNOB 2, cc 21
+
+# No switches: the faders take the whole page. (h1's sustain pedal, CC 64, and mod wheel, CC 1, are off in h1
+# until its MIDI page turns them on, and a wheel is no switch; STOP, CC 123, was left out on Stephen's word.)
+
+# Colours picked for the box (not h1's own): deep teal with a mint accent
+theme = background #0C1B1F, text #E6F2EE, accent #3FD8B8, fader #22383E

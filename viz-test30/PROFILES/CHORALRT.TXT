@@ -1,0 +1,38 @@
+# ChoralRoot (Quixotic7/ChoralRootFM1, GPL) by Quixotic7, a telepathic chord machine. Read from its firmware/src
+# (cr_midi.c, cr_out.c, cr_ui.c, cr_edit.c) and docs/MANUAL.md, v0.46. Not one of the box's own: a silent profile.
+match = silent
+name = CHORALROOT
+
+# Its Perform part (the chords) is channel 1, the bass channel 2. The faders set the chord sound.
+channel = 1
+
+# Program Change on the Perform channel picks a sound from the engine's pool: 0 is INIT. A number past the pool's
+# end is ignored (the pool's size depends on the engine).
+piece 1 = INIT, pc 0
+piece 2 = SOUND 1, pc 1
+piece 3 = SOUND 2, pc 2
+piece 4 = SOUND 3, pc 3
+piece 5 = SOUND 4, pc 4
+piece 6 = SOUND 5, pc 5
+piece 7 = SOUND 6, pc 6
+piece 8 = SOUND 7, pc 7
+
+# Its common CCs, the same whatever the engine (Options > MIDI CC = In, the default). They follow only with
+# Options > MIDI CC = In + Out (it starts In): then its own knobs send them back.
+knob 1 = CUTOFF, cc 74, follow
+knob 2 = RES, cc 71, follow
+knob 3 = LFO DEPTH, cc 77, follow
+knob 4 = REVERB, cc 91, start 0, follow
+
+# The pad: cutoff across, the LFO's rate up
+pad across = CUTOFF, cc 74
+pad up = LFO RATE, cc 76
+
+# No switches: hold, latch and the effects have no CC.
+# Its notes go out by default: the chords on 1, the bass on 2, the raw chord on 3 when that is turned on.
+layer 1 = sequence2
+layer 2 = drone
+layer 3 = sequence2
+
+# Colours picked for the box, after its own: black, cream and its orange
+theme = background #0E0B0A, text #F6F3EA, accent #F86030, fader #2A211D

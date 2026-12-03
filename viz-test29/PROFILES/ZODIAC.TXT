@@ -1,0 +1,14 @@
+# Zodiac (stephencummins/zodiac): twelve signs that play themselves. It answers the box's HELLO as ZODIAC.
+# A program change 0-11 chooses a sign (on any channel). The strip has eight cells: the first eight signs.
+# Zodiac sends no notes, so the landscape paints nothing from it; it has no knobs or effects to turn from here.
+match = ZODIAC
+name = ZODIAC
+channel = 1
+piece 1 = ARIES, pc 0
+piece 2 = TAURUS, pc 1
+piece 3 = GEMINI, pc 2
+piece 4 = CANCER, pc 3
+piece 5 = LEO, pc 4
+piece 6 = VIRGO, pc 5
+piece 7 = LIBRA, pc 6
+piece 8 = SCORPIO, pc 7
