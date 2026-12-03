@@ -26,7 +26,7 @@ Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, setBfree B3 O
 
 | File | Clock | What it's for |
 |---|---|---|
-| `voxbox-30.uf2` | 144 MHz | The touch screen only. Host-checked; not yet tried on the board (RAM is close to the edge on this build: an out-of-memory panic at start-up would point there). For the board-tried file, use 28 or the HDMI build. |
+| `voxbox-30.uf2` | 144 MHz | The touch screen only. On the board since 3 Dec 2026: starts at 36 frames a second, finds the FM-1 and the card, loads a profile. |
 | `voxbox-30-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. On the board since 2 Dec 2026: h1 and SLOOP driven from their profiles. |
 | `voxbox-30-profiles.zip` | | The `PROFILES` folder: copy it to the card's top level. |
 
