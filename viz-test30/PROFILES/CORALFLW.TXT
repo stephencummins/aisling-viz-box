@@ -1,0 +1,32 @@
+# CoralFlower (FicusFicusov/CoralFlower, GPL), a chord instrument after ChoralRoot FM-1 and Felucca. Read from its
+# firmware/src (cf_out.c, cf_play.c, cf_state.h, mod.c), v0.7.1. Not one of the box's own: a silent profile.
+match = silent
+name = CORALFLOWER
+
+# Only CCs on its chord channel (1) or bass channel (2) do anything; the faders play the chord sound. It has no CCs
+# for its sound's parameters and ignores Program Change, so the faders are its performance controls: the mod
+# sources its sounds are wired to, and the FM6 engine's glide time. It never sends CCs, so nothing follows.
+channel = 1
+
+knob 1 = MOD WHEEL, cc 1, start 0
+knob 2 = EXPRESSION, cc 11, start 127
+knob 3 = BREATH, cc 2, start 0
+knob 4 = GLIDE TIME, cc 5, start 0
+
+# The pad: the mod wheel across, breath up
+pad across = MOD WHEEL, cc 1
+pad up = BREATH, cc 2
+
+# On from 64. SUSTAIN holds only notes played over MIDI (NOTES IN = Direct); GLIDE is the FM6 engine's.
+effect 1 = SUSTAIN, cc 64, on 127, off 0
+effect 2 = GLIDE, cc 65, on 127, off 0
+
+# Its notes go out by default (GLO > MIDI > MIDI OUT = On): the chords on 1, the bass on 2, the sequencer's LAYER
+# on 3 and its DRUMS on 10.
+layer 1 = sequence2
+layer 2 = drone
+layer 3 = lead
+layer 10 = sequence
+
+# Colours picked for the box, after its default Lime theme
+theme = background #11160A, text #EEF5DC, accent #B0E34C, fader #2A3519

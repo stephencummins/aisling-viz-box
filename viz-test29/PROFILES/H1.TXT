@@ -1,0 +1,24 @@
+# handy-1 (h1) by Jake Handy: github.com/jakehandy/h1 (MIT), read from its README and app/app.c (0.4.x).
+# h1 answers the screen reader's HELLO as "h1". It takes notes and CCs on any channel (or the one CHAN
+# on its MIDI page picks) and sends its notes out on channel 1.
+# h1 takes no program change: PRESETS on the FM-1 picks the instrument, so the strip has nothing.
+# The four knobs are CC 20-23 on every instrument; their names change with it (COZY: DUST, WOW, MUFFLE,
+# SWAY; TIDE: GLOW, HALO, DRIFT, SURGE ...), so here they are numbered.
+match = h1
+name = HANDY-1
+channel = 1
+
+knob 1 = KNOB 1, cc 20
+knob 2 = KNOB 2, cc 21
+knob 3 = KNOB 3, cc 22
+knob 4 = KNOB 4, cc 23
+
+# The pad: across turns knob 1, up turns knob 2, both at once
+pad across = KNOB 1, cc 20
+pad up = KNOB 2, cc 21
+
+# Off in h1 until PEDAL / WHEEL are turned on on its MIDI page
+effect 1 = PEDAL, cc 64
+effect 2 = WHEEL, cc 1
+# CC 123: every note stops (on or off, the same)
+effect 3 = STOP, cc 123, on 0, off 0

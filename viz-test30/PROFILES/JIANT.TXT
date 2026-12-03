@@ -1,0 +1,31 @@
+# JIANT FM (juanjiant-bit/JIANT, GPL) by Juan Jiant, six tracks of living, morphing sound. Read from its README and
+# firmware/src (midi_control.c, seq.c, params.c), V10.8.78. JIANT doesn't answer the box's HELLO: a silent profile.
+match = silent
+name = JIANT
+
+# MIDI IN ROUT (GLO > SYSTEM): CH1-6, the default, plays tracks 1-6 on channels 1-6, so the faders set track 2 (VOICE
+# at power-on). Set ROUT to SEL and they set the selected track instead.
+channel = 2
+
+# The notes reach the box only with MENU > CONTROL > MIDI OUT = ALL (each track on its channel). At power-on:
+# T1 DRUM-X, T2 VOICE, T3 ANIMAL, T4 LOFI BYTEBEAT, T5 ANALOG BASS, T6 FM6 TINE EP
+layer 1 = sequence
+layer 2 = lead
+layer 3 = sequence2
+layer 4 = drone
+layer 5 = drone
+layer 6 = sequence2
+
+# Not the screen's knobs (those change with the engine): the post filter, drive and sustain every engine has
+# (CC 102-105), at JIANT's own starting values. JIANT sends no CCs back, so the faders don't follow its knobs.
+knob 1 = CUTOFF, cc 102, start 127
+knob 2 = RES, cc 103, start 0
+knob 3 = DRIVE, cc 104, start 0
+knob 4 = SUSTAIN, cc 105, start 90
+
+# The pad: the engine's own first two values, whatever the engine (E1 and E2, CC 16 and 17)
+pad across = E1, cc 16
+pad up = E2, cc 17
+
+# No switches. Colours picked for the box (not JIANT's own): moss and lichen
+theme = background #10180F, text #E8F0DC, accent #B8E04A, fader #26331F

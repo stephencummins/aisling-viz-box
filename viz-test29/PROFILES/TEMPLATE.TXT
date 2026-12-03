@@ -1,0 +1,37 @@
+# A profile for a firmware that isn't AISLING. Copy this file (any name ending .TXT, in this PROFILES folder),
+# take the # off the lines you want, and fill them in from your firmware's MIDI chart. With every line a note,
+# as it comes, the box reads it and uses nothing from it.
+#
+# Channels and items count from 1; CCs and program changes from 0, as most manuals write them.
+#
+# Which firmware it is for: the start of the name it gives the box (up to 4 match lines) ...
+#match = MY FIRMWARE
+# ... or, for one that doesn't answer the box at all, silent. With two or more silent profiles, a tap on the
+# firmware's name (the top row of its page) tries the next; SETTINGS.TXT's silent_profile remembers it.
+#match = silent
+#name = MY FIRMWARE
+#
+# The channel the box sends on (1 if not said)
+#channel = 1
+#
+# Which of the landscape's layers each channel's notes paint: drone, sequence, lead or sequence2
+# (or bog, fields, sky, hills). A channel not named paints by pitch.
+#layer 1 = drone
+#layer 10 = sequence
+#
+# The strip's eight cells: a name, and a program change or a CC and its value
+#piece 1 = SONG A, pc 0
+#piece 2 = SONG B, pc 1
+#piece 8 = STOP, cc 123 0
+#
+# The controls page (a tap on the firmware's page opens it): four knobs, dragged sideways, 0-127
+#knob 1 = CUTOFF, cc 74
+#knob 2 = RES, cc 71, start 0
+#
+# ... and ten switches: a tap sends on (127 if not said), a second tap off (0)
+#effect 1 = DELAY, cc 80
+#effect 2 = HOLD, cc 64, on 127, off 0
+#
+# The landscape as a pad: dragged across, and up and down, 0-127 each
+#pad across = CUTOFF, cc 74
+#pad up = RES, cc 71
