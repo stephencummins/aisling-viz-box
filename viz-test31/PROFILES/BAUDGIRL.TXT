@@ -1,0 +1,35 @@
+# Baud Girl FM-1+VA, version 102 (baudgirl.com/work/FM-1+VA). Written from her online manual's MIDI chart only:
+# she isn't open source, so nothing of hers is used but the numbers.
+#
+# She doesn't answer the box, so it's silent. Her MIDI Channel is All by default, so channel 1 reaches her.
+match = silent
+name = BAUD GIRL
+channel = 1
+#
+# The strip: her first eight presets (a program change on her MIDI Channel picks a preset, PC 0 = preset 001)
+piece 1 = PRESET 1, pc 0
+piece 2 = PRESET 2, pc 1
+piece 3 = PRESET 3, pc 2
+piece 4 = PRESET 4, pc 3
+piece 5 = PRESET 5, pc 4
+piece 6 = PRESET 6, pc 5
+piece 7 = PRESET 7, pc 6
+piece 8 = PRESET 8, pc 7
+#
+# The faders: her MIDI CC bank's four (CC 74, 71, 73, 72). 74 is the cutoff on VA, the brightness on FM; 71 the
+# resonance on VA, the feedback on FM. With GLO > MIDI > Send CC = On (it starts Off) she sends each parameter
+# she changes as its CC, on her Out Channel (1), so the faders follow her own knobs.
+knob 1 = CUTOFF, cc 74, follow
+knob 2 = RES, cc 71, follow
+knob 3 = ATTACK, cc 73, follow
+knob 4 = RELEASE, cc 72, follow
+#
+# The pad: cutoff across, resonance up (their faders move with it)
+pad across = CUTOFF, cc 74
+pad up = RES, cc 71
+#
+# No switches: her effects' on/off CCs (0, 4, 8, 12, 16, 20) are on her FX Channel (2), and a profile sends on one.
+# No layers by channel: her keys, arpeggiator and sequencer all play on channel 1, so the picture goes by pitch.
+#
+# The colours are the box's choice, not hers.
+theme = background #1A1024, text #F4ECF7, accent #FF6FB5, fader #34233F

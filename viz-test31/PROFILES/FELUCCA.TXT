@@ -1,0 +1,38 @@
+# Felucca (hugelton/Felucca, GPL) by hugelton, four tracks of engines. Read from its firmware/src (midi_control.c,
+# seq.c, params.c, engines.c), 1.8.4. Not one of the box's own: a silent profile.
+match = silent
+name = FELUCCA
+
+# MENU > MIDI > MIDI IN is CH1-4 by default: channels 1-4 play tracks 1-4. The faders set track 1 (ANALOG ACID at
+# power-on, whose CC 74 / 71 are its cutoff and resonance; another engine may have only one of them, or neither).
+channel = 1
+
+# Program Change: the track's engine's presets, from 0 (a number past the end is ignored)
+piece 1 = PRESET 1, pc 0
+piece 2 = PRESET 2, pc 1
+piece 3 = PRESET 3, pc 2
+piece 4 = PRESET 4, pc 3
+piece 5 = PRESET 5, pc 4
+piece 6 = PRESET 6, pc 5
+piece 7 = PRESET 7, pc 6
+piece 8 = PRESET 8, pc 7
+
+# Its standard CC map. Felucca sends no CCs back, so the faders don't follow its knobs.
+knob 1 = CUTOFF, cc 74
+knob 2 = RES, cc 71
+knob 3 = DELAY, cc 94, start 0
+knob 4 = REVERB, cc 91, start 0
+
+# The pad: pan across (64 the middle), the envelope's decay up
+pad across = PAN, cc 10
+pad up = DECAY, cc 75
+
+# No switches. Its notes go out only from its own keys, each track on its channel:
+# T1 ANALOG ACID, T2 FM6 PAD, T3 LOFI PULSE LD, T4 DRUM KIT
+layer 1 = drone
+layer 2 = sequence2
+layer 3 = lead
+layer 4 = sequence
+
+# Colours picked for the box (Felucca's default theme is grey): slate and orange
+theme = background #141618, text #ECEEF0, accent #FFA500, fader #2C3034
