@@ -7,6 +7,8 @@ The box has no network and no clock. This finds it on USB by its name ("AISLING 
 and sends lines the desk page understands (desk.h): the time once a minute, the weather every quarter of an hour
 (Open-Meteo, no account), and the lines printed by your own command, if the config names one (`extra_cmd`: any
 program that prints lines starting '!', such as `!P 5214|38`), every `extra_every` seconds.
+The page's names for the place, its two counts and its row of lights come from the config's `labels`
+(`{"place": "Southend", "count1": "Plays", "count2": "Stars", "services": "Home"}`), nine letters each at most.
 
 It never sets the port to 1200 baud (that restarts the box into its loader). To load a new build, stop this first,
 or just load: when the box goes away the port is closed and looked for again.
@@ -17,7 +19,8 @@ import datetime, json, os, re, subprocess, sys, termios, time, urllib.request
 
 CONFIG = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/.config/voxbox-desk/config.json")
 DEFAULTS = {"name": "AISLING viz", "latitude": 51.5, "longitude": 0.0, "extra_cmd": "", "extra_every": 300,
-            "weather_every": 900}
+            "weather_every": 900, "labels": {}}
+LABELS = {"place": 0, "count1": 1, "count2": 2, "services": 3}   # config "labels": {"place": "Southend", ...}
 
 # WMO weather codes as Open-Meteo gives them: the long words and a short one for the narrow look.
 WMO = {0: ("clear", "clear"), 1: ("mostly clear", "clear"), 2: ("part cloudy", "cloud"), 3: ("cloudy", "cloud"),
@@ -114,6 +117,10 @@ def main():
         else:
             fresh = []
         try:
+            for k, v in c["labels"].items():   # the names, whenever the config's change
+                if k in LABELS and held.get("L%d" % LABELS[k]) != "!L %d|%s" % (LABELS[k], v):
+                    held["L%d" % LABELS[k]] = "!L %d|%s" % (LABELS[k], v)
+                    fresh.append(held["L%d" % LABELS[k]])
             if now >= due["weather"]:
                 due["weather"] = now + c["weather_every"]
                 try:
@@ -126,7 +133,7 @@ def main():
                 due["extra"] = now + c["extra_every"]
                 try:
                     for l in extra(c):
-                        held[l[1]] = l
+                        held[l[1:4] if l[1] == "L" else l[1]] = l
                         fresh.append(l)
                 except Exception as e:
                     log("extra_cmd:", e)
