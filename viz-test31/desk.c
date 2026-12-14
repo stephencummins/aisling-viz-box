@@ -10,7 +10,9 @@
 // What the page shows. A slot's words are made from what the Mac last said, in the look's own wording.
 enum {
     S_CLOCK, S_DATE, S_WX_HEAD, S_WX_LINE, S_WX_LINE2, S_NEXT_HEAD, S_NEXT_LINE, S_PLAYS, S_PLAYS_SUB, S_DL, S_DL_SUB,
-    S_MINI, S_LIGHTS, S_N,
+    S_MINI, S_LIGHTS,
+    S_LAB_PLACE, S_LAB_A, S_LAB_B, S_LAB_UP,   // the names of the place, the two counts and the services: the Mac's to set
+    S_N,
     S_LABEL   // words that never change
 };
 enum { F_CLOCK, F_BIG, F_SMALL };
@@ -36,13 +38,13 @@ static const item_t GNOMES[] = {
     {S_LABEL, F_SMALL, 29, 177, 80, 0, NAVY, "NEXT"},
     {S_NEXT_HEAD, F_BIG, 29, 196, 80, 0, NAVY, 0},
     {S_NEXT_LINE, F_SMALL, 29, 224, 80, 0, NAVY, 0},
-    {S_LABEL, F_SMALL, 133, 177, 80, 0, NAVY, "PLAYS"},
+    {S_LAB_A, F_SMALL, 133, 177, 80, UPPER, NAVY, 0},
     {S_PLAYS, F_BIG, 133, 196, 80, 0, NAVY, 0},
     {S_PLAYS_SUB, F_SMALL, 133, 224, 80, 0, NAVY, 0},
-    {S_LABEL, F_SMALL, 237, 177, 80, 0, NAVY, "AISLING"},
+    {S_LAB_B, F_SMALL, 237, 177, 80, UPPER, NAVY, 0},
     {S_DL, F_BIG, 237, 196, 80, 0, NAVY, 0},
     {S_DL_SUB, F_SMALL, 237, 224, 80, 0, NAVY, 0},
-    {S_LABEL, F_SMALL, 30, 273, 40, 0, NAVY, "MINI"},
+    {S_LAB_UP, F_SMALL, 30, 273, 40, UPPER, NAVY, 0},
     {S_LIGHTS, 0, 72, 276, 180, 0, 0, 0},
     {S_MINI, F_SMALL, 252, 273, 62, RIGHT, NAVY, 0},
 };
@@ -51,19 +53,19 @@ static const item_t GNOMES[] = {
 static const item_t BROCQUY[] = {
     {S_CLOCK, F_CLOCK, 22, -14, 220, 0, INK, 0},
     {S_DATE, F_SMALL, 28, 112, 300, UPPER | TRACK(3), ASH, 0},
-    {S_LABEL, F_SMALL, 252, 22, 74, UPPER | TRACK(2), ASH, "Plays"},
+    {S_LAB_A, F_SMALL, 252, 22, 74, UPPER | TRACK(2), ASH, 0},
     {S_PLAYS, F_BIG, 252, 38, 74, 0, INK, 0},
     {S_PLAYS_SUB, F_SMALL, 252, 66, 74, 0, INK, 0},
-    {S_LABEL, F_SMALL, 334, 22, 84, UPPER | TRACK(2), ASH, "Aisling"},
+    {S_LAB_B, F_SMALL, 334, 22, 84, UPPER | TRACK(2), ASH, 0},
     {S_DL, F_BIG, 334, 38, 80, 0, INK, 0},
     {S_DL_SUB, F_SMALL, 334, 66, 80, 0, INK, 0},
-    {S_LABEL, F_SMALL, 28, 176, 140, UPPER | TRACK(2), ASH, "Southend"},
+    {S_LAB_PLACE, F_SMALL, 28, 176, 140, UPPER | TRACK(2), ASH, 0},
     {S_WX_HEAD, F_BIG, 28, 194, 152, 0, INK, 0},
     {S_WX_LINE, F_SMALL, 28, 224, 152, 0, INK, 0},
     {S_LABEL, F_SMALL, 186, 176, 140, UPPER | TRACK(2), ASH, "Next"},
     {S_NEXT_HEAD, F_BIG, 186, 194, 150, 0, INK, 0},
     {S_NEXT_LINE, F_SMALL, 186, 224, 150, 0, INK, 0},
-    {S_LABEL, F_SMALL, 28, 270, 56, UPPER | TRACK(2), ASH, "Mini"},
+    {S_LAB_UP, F_SMALL, 28, 270, 56, UPPER | TRACK(2), ASH, 0},
     {S_LIGHTS, 0, 90, 272, 92, 0, 0, 0},
     {S_MINI, F_SMALL, 186, 270, 180, 0, INK, 0},
 };
@@ -80,7 +82,7 @@ static const item_t LOFI[] = {
     {S_PLAYS_SUB, F_SMALL, 27, 216, 114, 0, LILAC, 0},
     {S_DL, F_BIG, 165, 186, 114, 0, AMBER, 0},
     {S_DL_SUB, F_SMALL, 165, 216, 114, 0, LILAC, 0},
-    {S_LABEL, F_SMALL, 27, 253, 40, 0, LILAC, "MINI"},
+    {S_LAB_UP, F_SMALL, 27, 253, 40, 0, LILAC, 0},
     {S_LIGHTS, 0, 66, 259, 130, 0, 0, 0},
     {S_MINI, F_SMALL, 200, 253, 78, RIGHT, LILAC, 0},
 };
@@ -106,7 +108,9 @@ static struct {
     char cond[20], cond_short[10], wx_line[24], hw[6], next_time[6], next_title[24];
     long plays, plays_today, dl, dl_today;   // -1: not known
     int16_t up, down;                        // -1: not known
+    char lab[4][10];                         // the place, the two counts, the services ("!L 0|Southend")
 } in;
+static const char *const LAB_DEFAULT[4] = {"Weather", "Count", "Count", "Up"};
 static int theme;
 static bool drawn;
 static uint32_t seen[S_N];   // each slot's words as last drawn, as a number (FNV-1a)
@@ -186,7 +190,7 @@ static void words(int slot, uint32_t now_ms, char *o, size_t n) {
     case S_PLAYS_SUB:
     case S_DL_SUB: {
         long v = slot == S_PLAYS_SUB ? in.plays_today : in.dl_today;
-        const char *what = slot == S_PLAYS_SUB ? "PLAYS" : "AISLING";
+        const char *what = in.lab[slot == S_PLAYS_SUB ? 1 : 2];
         if (theme == 2) v < 0 ? snprintf(o, n, "%s", what) : snprintf(o, n, "%s +%ld", what, v);
         else if (v >= 0) snprintf(o, n, "+%ld today", v);
         break;
@@ -204,6 +208,7 @@ static void words(int slot, uint32_t now_ms, char *o, size_t n) {
         break;
     }
     case S_LIGHTS: snprintf(o, n, "%d %d", in.up, in.down); break;   // only to tell a change
+    case S_LAB_PLACE: case S_LAB_A: case S_LAB_B: case S_LAB_UP: snprintf(o, n, "%s", in.lab[slot - S_LAB_PLACE]); break;
     }
 }
 
@@ -539,6 +544,12 @@ bool desk_line(const char *s, uint32_t now_ms) {
         if (kind == 'P') in.plays = v, in.plays_today = v2;
         else in.dl = v, in.dl_today = v2;
         return true;
+    case 'L':   // a name: which (0 the place, 1 and 2 the counts, 3 the services), then the word
+        a = field(&s, &e);
+        if (!number(a, e, &v) || v < 0 || v > 3) return false;
+        a = field(&s, &e), take(in.lab[v], sizeof in.lab[v], a, e);
+        if (!in.lab[v][0]) snprintf(in.lab[v], sizeof in.lab[v], "%s", LAB_DEFAULT[v]);
+        return true;
     case 'M':
         a = field(&s, &e);
         if (!number(a, e, &v) || v < 0 || v > 999) return false;
@@ -554,6 +565,7 @@ void desk_init(void) {
     memset(&in, 0, sizeof in);
     in.plays = in.plays_today = in.dl = in.dl_today = -1;
     in.up = in.down = -1;
+    for (int i = 0; i < 4; i++) snprintf(in.lab[i], sizeof in.lab[i], "%s", LAB_DEFAULT[i]);
     drawn = false;
 }
 void desk_set_theme(int t) {

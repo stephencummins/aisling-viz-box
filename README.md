@@ -12,23 +12,27 @@ code. Panel register values are written from the Ilitek ILI9486 datasheet, never
 
 ## Where it's up to
 
-**Build 30 is the current release:**
-[voxbox-30](https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-30). It has everything in 28 (the
-landscape, the FM-1's own screen and knobs, the effects and the pad, the card's firmware shelf, the record button),
-and new in 29 and 30, **profiles**: a text file on the card, `PROFILES/<NAME>.TXT`, that tells the box how to talk to
-any firmware, not only AISLING. A profile says which MIDI channel the firmware listens on, which CCs its four faders,
-pad and switches send, which program changes the strip of eight sends, which channel paints which part of the
-landscape, and the page's colours. The box knows nothing about any firmware but what its profile says.
+**Build 31 is the current release:**
+[voxbox-31](https://github.com/stephencummins/aisling-viz-box/releases/tag/voxbox-31). It has everything in 30 (the
+landscape, the FM-1's own screen and knobs, the effects and the pad, the card's firmware shelf, the record button,
+and profiles for any firmware), and new in 31, **the desk page**: a clock, the date, the weather, the next thing in
+the diary, two counts and a row of lights for your services, for the hours the box spends on a desk. The box has no
+network and no clock, so a small program on the Mac it is plugged into (`viz-test31/desk/feeder.py`) sends them down
+the USB cable. Three looks (gnomes, le Brocquy, lo-fi), each with something moving. With a Mac feeding it, the box
+goes to the desk after 90 seconds with nothing played or touched, and back to the landscape when notes arrive. A
+box nobody feeds behaves as build 30.
 
-The profiles in `viz-test30/PROFILES/` are examples, written from each firmware's own MIDI chart: h1, SLOOP, JIANT,
-Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, setBfree B3 Organ, fm1-dock and Zodiac.
-`TEMPLATE.TXT` documents every line for writing your own. Three files, from the same code:
+**Profiles** (29 and 30): a text file on the card, `PROFILES/<NAME>.TXT`, tells the box how to talk to any
+firmware, not only AISLING. The profiles in `viz-test31/PROFILES/` are examples, written from each firmware's own
+MIDI chart: h1, SLOOP, JIANT, Baud Girl, FMini-1, ChoralRoot, CoralFlower, Felucca, X0X, Dinghy, setBfree B3 Organ,
+fm1-dock and Zodiac. `TEMPLATE.TXT` documents every line for writing your own.
 
 | File | Clock | What it's for |
 |---|---|---|
-| `voxbox-30.uf2` | 144 MHz | The touch screen only. On the board since 3 Dec 2026: starts at 36 frames a second, finds the FM-1 and the card, loads a profile. |
-| `voxbox-30-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. On the board since 2 Dec 2026: h1 and SLOOP driven from their profiles. |
-| `voxbox-30-profiles.zip` | | The `PROFILES` folder: copy it to the card's top level. |
+| `voxbox-31.uf2` | 144 MHz | The touch screen only. On the board since 14 Dec 2026: starts at 36 frames a second, finds the card, shows the desk page fed from a Mac. |
+| `voxbox-31-hdmi.uf2` | 252 MHz | The same, plus the landscape out of the mini-HDMI socket. The chip runs past its rated 150 MHz with its core voltage raised: at your own risk. **Built and checked on the Mac only: not yet run on a board.** If it doesn't start, load voxbox-30-hdmi.uf2. |
+| `voxbox-31-desk-feeder.zip` | | The Mac's side of the desk page: `feeder.py` and an example config. |
+| `voxbox-31-profiles.zip` | | The `PROFILES` folder: copy it to the card's top level (the same 13 as build 30's). |
 
 How it was made, the parts and how to put it together: https://aisling.stephen8n.com/voxbox/
 
@@ -52,7 +56,8 @@ How it was made, the parts and how to put it together: https://aisling.stephen8n
 | `viz-test26/` | Test 25 with a card lent to the Mac made to mount. |
 | `viz-test28/` | Test 26, and REC: the FM-1's MIDI recorded to the card as `MIDI/RECnnnn.MID`. Released as voxbox-28. (Test 27, a clock, was dropped.) |
 | `viz-test29/` | Test 28, and profiles: `PROFILES/*.TXT` on the card lets the box drive a firmware other than AISLING. First worked on the board with h1, 2 Dec 2026. |
-| `viz-test30/` | Test 29 with the controls page as four faders that follow the firmware, take its names from its screen reader and wear the profile's colours, and 13 example profiles. **On the board; released as voxbox-30.** |
+| `viz-test30/` | Test 29 with the controls page as four faders that follow the firmware, take its names from its screen reader and wear the profile's colours, and 13 example profiles. On the board; released as voxbox-30. |
+| `viz-test31/` | Test 30, and the desk page: a clock, the weather and numbers fed by a Mac, in three looks that move; the box goes to it when nothing is played. **On the board; released as voxbox-31.** |
 | `hosttests/` | Host checks on the Mac (AddressSanitizer + UBSan): `hosttests/testN/run.sh`. |
 
 Each test's own README has what it does, what to look at, build, load and what to do if it goes wrong.

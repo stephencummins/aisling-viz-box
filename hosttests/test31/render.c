@@ -26,9 +26,9 @@ static void save(const char *path) {
     }
     fclose(f);
 }
-static const char *FIRST[] = {"!T 2026-12-14 21:47:05", "!W 6|light rain|rain|Dry by 23:00", "!H 02:14",
+static const char *FIRST[] = {"!L 0|Southend", "!L 1|Plays", "!L 2|AISLING", "!L 3|Mini", "!T 2026-12-14 21:47:05", "!W 6|light rain|rain|Dry by 23:00", "!H 02:14",
                               "!N 09:30|Team call", "!P 5214|38", "!A 1206|9", "!M 11|1"};
-static const char *LATER[] = {"!W -2|snow showers|snow|Clear by 04:00", "!H 14:41", "!N 14:00|A much longer title than fits",
+static const char *LATER[] = {"!L 1|Listens", "!L 3|","!W -2|snow showers|snow|Clear by 04:00", "!H 14:41", "!N 14:00|A much longer title than fits",
                               "!P 1005300|0", "!A 1207|10", "!M 30|0"};
 
 int main(int argc, char **argv) {
@@ -88,7 +88,7 @@ int main(int argc, char **argv) {
         if (wrong) printf("%s: moving, %d steps DIFFER from drawing it all\n", desk_theme_name(), wrong), bad++;
         else printf("%s: moving, every step as drawing it all (at most %ld rows in a step)\n", desk_theme_name(), most);
     }
-    if (desk_line("!T 2026-02-30 10:00:00", 0) || desk_line("!W x|a|b|c", 0) || desk_line("!Q 1", 0) || desk_line("", 0))
+    if (desk_line("!T 2026-02-30 10:00:00", 0) || desk_line("!W x|a|b|c", 0) || desk_line("!Q 1", 0) || desk_line("!L 4|x", 0) || desk_line("", 0))
         printf("A BAD LINE WAS TAKEN\n"), bad++;
     printf(bad ? "FAILED\n" : "all as expected\n");
     return bad != 0;

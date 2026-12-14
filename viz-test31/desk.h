@@ -3,6 +3,15 @@
 // lines down the USB cable ("!T 2026-12-14 21:47:05", "!W 6|light rain|rain|Dry by 23:00" ...) and the box keeps
 // the time itself between them.
 //
+// The lines (each ends with a newline; fields are cut at '|'):
+//   !T 2026-12-14 21:47:05              the time now, local
+//   !W 6|light rain|rain|Dry by 23:00   the weather: degrees, the words, a short word, a second line
+//   !H 02:14                            high water (or anything of five characters); empty clears it
+//   !N 09:30|Team call                  the next thing in the diary: when, what; "!N |" for nothing
+//   !P 5214|38    !A 1206|9             two counts: the total, and today's gain (may be left out)
+//   !M 24|1                             services up | down, shown as a row of lights
+//   !L 0|Southend                       a name: 0 the place, 1 and 2 the two counts, 3 the services
+//
 // Three looks, after Lo-FM's record sleeves: gnomes, le Brocquy, lo-fi. A look is a 480 x 320 picture in 256
 // colours (flash, 154 KB) and three typefaces (a clock's digits, a big and a small hand), all in desk_art.c, which
 // desk/make_assets.py writes. Nothing here holds a frame: a row is put together (the picture, then the words over
@@ -44,7 +53,7 @@ bool desk_has_time(void);
 void desk_out(int x, int y, int w, const uint16_t *px);   // one row of pixels, as they go to the screen
 uint16_t desk_tone(uint16_t c);                           // a colour through the warmth
 // DESK_SCRATCH bytes, even-aligned, the page may use during desk_show and desk_tick (nothing is kept there after).
-#define DESK_SCRATCH 2100
+#define DESK_SCRATCH 2300
 void *desk_scratch(void);
 
 #endif
