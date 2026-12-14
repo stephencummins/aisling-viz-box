@@ -1,0 +1,33 @@
+# SLOOP (isod89/sloop-fm1, GPL) by isod89, a four-track groovebox: three synths and a drum machine. Read from its
+# README, GUIDE.md and firmware/src/seq.c (2.8.5). SLOOP doesn't answer the box's HELLO, so this is a silent profile.
+match = silent
+name = SLOOP
+
+# Channel 4 plays the SELECTED track (GLO > MIDI > OTHER = SEL, the default), so the faders set whichever track
+# ALGORITHM has picked. (With OTHER = OFF, SLOOP ignores channel 4: set it back to SEL.)
+channel = 4
+
+# Each track's notes go out on its channel: 1-3 the synths (808 BOOM, RHODES and LOFI FLUTE in a new project),
+# 10 the drums
+layer 1 = drone
+layer 2 = sequence2
+layer 3 = lead
+layer 10 = sequence
+
+# SLOOP's CC map (Felucca 1.1.5's), 0-127 over each one's range. SLOOP sends no CCs back, so the faders don't
+# follow its knobs: each is grey until it's moved here. FILTER: 64 is off, lower a low-pass, higher a high-pass.
+# RES works on the ANALOG, TRIO, VOICE and NOISE engines (the others ignore it).
+knob 1 = FILTER, cc 74, start 64
+knob 2 = RES, cc 71, start 0
+knob 3 = REVERB, cc 91, start 0
+knob 4 = DELAY, cc 94, start 0
+
+# The pad: across the filter (low-pass on the left, high-pass on the right), up the reverb
+pad across = FILTER, cc 74
+pad up = REVERB, cc 91
+
+# No switches: SLOOP's buttons over MIDI (REMOTE, CC 102-115) need a press and a release for each tap, and are off
+# until GLO > MIDI 3 turns them on.
+
+# Colours picked for the box (not SLOOP's own): night sea with a sail-white text and a buoy-orange accent
+theme = background #0B1630, text #F2F0E6, accent #FF7A2F, fader #1F2C4D

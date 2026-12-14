@@ -1,0 +1,33 @@
+# fm1-dock (joakimeriksson/fm1-dock, GPL) by joakimeriksson, synths as modules in flash slots. Read from its dock.c
+# and the modules' sources (cs1.c, scintilla.c, obervave.c), 1.0.1. Not one of the box's own: a silent profile.
+match = silent
+name = FM1-DOCK
+
+# OPTIONS > MIDI CH is ALL by default. The box can't change the module: that is SysEx, not Program Change.
+channel = 1
+
+# Program Change goes to the module playing: a sound or preset of CS-1, SCINTILLA or OBERVAVE
+piece 1 = SOUND 1, pc 0
+piece 2 = SOUND 2, pc 1
+piece 3 = SOUND 3, pc 2
+piece 4 = SOUND 4, pc 3
+piece 5 = SOUND 5, pc 4
+piece 6 = SOUND 6, pc 5
+piece 7 = SOUND 7, pc 6
+piece 8 = SOUND 8, pc 7
+
+# The four CCs all three shipped modules share (Scintilla's 71-73 in its PLAY fader bank). They follow with
+# OPTIONS > KNOBS CC = ON (it starts OFF): then the FM-1's KNOB 1-4 send exactly these.
+knob 1 = CUTOFF, cc 74, follow
+knob 2 = RES, cc 71, follow
+knob 3 = ATTACK, cc 73, follow
+knob 4 = RELEASE, cc 72, follow
+
+# The pad: cutoff across, CC 1 up (CS-1's expression, Scintilla's mod wheel, OberVave's mod depth)
+pad across = CUTOFF, cc 74
+pad up = MOD, cc 1
+
+effect 1 = SUSTAIN, cc 64, on 127, off 0
+
+# Colours after its own lilac and dark violet
+theme = background #120E1C, text #ECE6F8, accent #B48CFF, fader #281E3C
