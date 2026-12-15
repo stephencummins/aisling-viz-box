@@ -125,6 +125,9 @@ which is built into the box's program.
 - Fredoka (the gnomes look): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 - Cormorant Garamond (the le Brocquy look): Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 - Jersey 10 (the lo-fi look): Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+- Bangers (the manga look): Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+- Comic Neue (the manga look): Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+- Bagel Fat One (the sixties look): Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
 
 ## The C library and compiler support
 

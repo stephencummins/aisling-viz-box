@@ -1,0 +1,41 @@
+# FMini-1 (ruppert/fmini-1, GPL) by ruppert, a Minimoog for the FM-1. Read from its firmware/src (fmini_app.c,
+# ui_fmini.c, midi_control.c), v2.6.0. FMini-1 doesn't answer the box's HELLO: a silent profile.
+match = silent
+name = FMINI-1
+
+# GLO > MIDI SETTINGS: MIDI IN and CHANNEL are ALL by default, so channel 1 reaches it. The CCs below are its
+# MIDI CC list's own out of the box (GLO > MIDI SETTINGS > MIDI CC); a line changed there stops answering here.
+channel = 1
+
+# The strip: its first eight presets (Program Change 0-7)
+piece 1 = PRESET 1, pc 0
+piece 2 = PRESET 2, pc 1
+piece 3 = PRESET 3, pc 2
+piece 4 = PRESET 4, pc 3
+piece 5 = PRESET 5, pc 4
+piece 6 = PRESET 6, pc 5
+piece 7 = PRESET 7, pc 6
+piece 8 = PRESET 8, pc 7
+
+# Not one of its pages: the filter and the modulation mix together, which its screen keeps three pages apart
+# (FILTER and CONTROLLERS). FMini-1 sends no CCs back on the FM-1, so the faders don't follow its knobs.
+knob 1 = CUTOFF, cc 74
+knob 2 = EMPHASIS, cc 71
+knob 3 = CONTOUR, cc 44
+knob 4 = MOD MIX, cc 21
+
+# The pad: cutoff across, the LFO's rate up (a fifth control the faders don't have)
+pad across = CUTOFF, cc 74
+pad up = LFO RATE, cc 22
+
+# The Minimoog's performance switches: on from 64. They are kept in each preset, so after a preset change the box's
+# on/off can be the wrong way round until a switch is tapped twice.
+effect 1 = MOD OSC, cc 23, on 127, off 0
+effect 2 = MOD FLT, cc 24, on 127, off 0
+effect 3 = GLIDE, cc 25, on 127, off 0
+effect 4 = LFO SQR, cc 26, on 127, off 0
+effect 5 = HIGH PASS, cc 72, on 127, off 0
+
+# No layers by channel: one part, every channel plays it. Colours picked for the box (not FMini-1's own beige):
+# walnut, cream and the oscillator orange
+theme = background #1C130C, text #EFE6D2, accent #F08A24, fader #3A2A1C

@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8">
+<!-- The three desk backgrounds, 480 x 320 each: the art, the cards and the rules. No words: the box draws those.
+     make_assets.py photographs this page and cuts the three panels out. -->
+<style>
+body{margin:0;background:#777;width:520px}
+.p{width:480px;height:320px;margin:20px;position:relative;overflow:hidden}
+.p svg{position:absolute;inset:0}
+.p1{display:none}
+@font-face{font-family:Bangers;src:url(fonts/Bangers-Regular.ttf)}
+</style>
+<script>
+// make_assets.py asks for bg.html#N: frame N of each look's moving part (0 is the picture itself).
+addEventListener("DOMContentLoaded", () => {
+  const f = +location.hash.slice(1) || 0;
+  // gnomes: 1 = the arms' other pose
+  document.querySelectorAll(".p0").forEach(e => e.style.display = f == 1 ? "none" : "inline");
+  document.querySelectorAll(".p1").forEach(e => e.style.display = f == 1 ? "inline" : "none");
+  // le brocquy: 1, 2 the chime swung one way, 3, 4 the other; 5, 6 at rest with the blot dimmer and brighter
+  const turn = [0, 1.2, 2.4, -1.2, -2.4, 0, 0][f] || 0, glow = [.85, .85, .85, .85, .85, .6, 1][f] || .85;
+  document.getElementById("chime").setAttribute("transform", `rotate(${turn} 426 -4)`);
+  document.getElementById("blot").setAttribute("opacity", glow);
+  document.getElementById("blot").setAttribute("r", f == 6 ? 23 : f == 5 ? 18 : 20);
+  // lo-fi: 1, 2, 3 the record a quarter, a half and three quarters of a turn on
+  document.getElementById("disc").setAttribute("transform", `rotate(${(f % 4) * 90} 384 242)`);
+  // manga: the speed lines (always the same), and the sound word: 1 bigger, 2 biggest with a burst behind it
+  let s = "";
+  for (let i = 0; i < 46; i++) {
+    const a = i / 46 * Math.PI * 2 + (i % 3) * .03, r1 = 150 + (i * 37 % 60);
+    s += `<path d="M${150 + Math.cos(a) * r1} ${70 + Math.sin(a) * r1 * .7}L${150 + Math.cos(a) * 520} ${70 + Math.sin(a) * 520}" stroke-width="${1 + i % 3}"/>`;
+  }
+  document.getElementById("speed").innerHTML = s;
+  const pop = [[1, -6], [1.18, -9], [1.34, -4]][f] || [1, -6];
+  document.getElementById("sfx").setAttribute("transform", `translate(408 300) rotate(${pop[1]}) scale(${pop[0]})`);
+  document.getElementById("burst").setAttribute("opacity", f == 2 ? 1 : 0);
+  // sixties: the rays (always the same), and the daisy turned a quarter of the way to its next petal each frame
+  const C = ["#e6297f", "#f6a21c", "#fff36b", "#19b5b0", "#7a2fb5", "#f15a22"];
+  s = "";
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2, b = (i + 1) / 24 * Math.PI * 2;
+    s += `<path d="M396 70L${396 + 700 * Math.cos(a)} ${70 + 700 * Math.sin(a)}L${396 + 700 * Math.cos(b)} ${70 + 700 * Math.sin(b)}Z" fill="${C[i % 6]}"/>`;
+  }
+  document.getElementById("rays").innerHTML = s;
+  document.getElementById("daisy").setAttribute("transform", `translate(449 150) rotate(${15 + (f % 4) * 11.25})`);
+});
+</script>
+<!-- GNOMES -->
+<div class="p"><svg viewBox="0 0 480 320">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a9cf"/><stop offset="1" stop-color="#d6e4f2"/></linearGradient></defs>
+<rect width="480" height="320" fill="url(#sk)"/>
+<ellipse cx="120" cy="250" rx="300" ry="90" fill="#eef4fb"/><ellipse cx="420" cy="270" rx="260" ry="90" fill="#fff"/>
+<g fill="#1f5a4a" stroke="#1f2d50" stroke-width="2"><path d="M330 150l14-34 14 34z"/><path d="M326 167l18-34 18 34z"/><path d="M366 158l10-24 10 24z"/><path d="M363 170l13-24 13 24z"/></g>
+<g stroke="#1f2d50" stroke-width="2.5" stroke-linejoin="round">
+<g class="pose p0"><path d="M376 250l-30-34" stroke-width="13" stroke="#2c4f9e" stroke-linecap="round"/><path d="M448 250l26-36" stroke-width="13" stroke="#2c4f9e" stroke-linecap="round"/>
+<circle cx="344" cy="214" r="10" fill="#f4b81e"/><circle cx="468" cy="214" r="9" fill="#f4b81e"/></g>
+<g class="pose p1"><path d="M376 250l-36-20" stroke-width="13" stroke="#2c4f9e" stroke-linecap="round"/><path d="M448 250l22-44" stroke-width="13" stroke="#2c4f9e" stroke-linecap="round"/>
+<circle cx="338" cy="229" r="10" fill="#f4b81e"/><circle cx="470" cy="205" r="9" fill="#f4b81e"/></g>
+<path d="M368 320v-50q44-26 88 0v50z" fill="#2c4f9e"/>
+<path d="M380 262q32 50 64 0q-32-18-64 0z" fill="#fff"/>
+<path d="M412 150l-38 100q38-14 76 0z" fill="#d6323a"/>
+<rect x="370" y="244" width="84" height="14" rx="7" fill="#fff"/><circle cx="412" cy="262" r="9" fill="#f29a8c"/></g>
+<g fill="#fff" stroke="#1f2d50" stroke-width="2.5">
+<rect x="306" y="12" width="164" height="80" rx="10"/>
+<rect x="18" y="172" width="96" height="82" rx="10"/><rect x="122" y="172" width="96" height="82" rx="10"/><rect x="226" y="172" width="96" height="82" rx="10"/>
+<rect x="18" y="266" width="304" height="34" rx="10"/></g>
+</svg></div>
+<!-- LE BROCQUY -->
+<div class="p"><svg viewBox="0 0 480 320">
+<defs><filter id="bl"><feGaussianBlur stdDeviation="22"/></filter><filter id="b2"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="rough"><feTurbulence baseFrequency=".9" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<rect width="480" height="320" fill="#ebe6da"/>
+<g filter="url(#bl)" opacity=".55"><ellipse cx="90" cy="250" rx="130" ry="60" fill="#d3ccbc"/><ellipse cx="380" cy="80" rx="120" ry="70" fill="#f6f2e8"/><ellipse cx="300" cy="260" rx="110" ry="50" fill="#d9d5c8"/></g>
+<circle id="blot" cx="415" cy="216" r="20" fill="#d99a2b" filter="url(#b2)" opacity=".85"/>
+<g filter="url(#rough)" fill="#1e1d1b"><g id="chime"><rect x="425" y="-4" width="1.6" height="120"/>
+<path d="M372 118q56-14 112 0q-56-4-112 0z"/>
+<path d="M386 124q3 44 0 88q-5-44 0-88z"/><path d="M406 124q4 60 0 118q-6-58 0-118z"/><path d="M426 124q4 50 0 100q-6-50 0-100z"/><path d="M446 124q4 64 0 128q-6-64 0-128z"/><path d="M466 124q3 40 0 80q-5-40 0-80z"/></g>
+<path d="M258 160l60-52 44 34-3 3-41-30-58 47z" opacity=".4"/></g>
+<g fill="#2b2a28" opacity=".45"><rect x="28" y="170" width="140" height="1"/><rect x="186" y="170" width="140" height="1"/><rect x="28" y="262" width="330" height="1"/></g>
+</svg></div>
+<!-- LO-FI -->
+<div class="p"><svg viewBox="0 0 480 320" shape-rendering="crispEdges">
+<rect width="480" height="320" fill="#241a3d"/><rect y="284" width="480" height="36" fill="#1b1330"/>
+<rect x="304" y="20" width="160" height="150" fill="#5b3a2e"/><rect x="312" y="28" width="144" height="134" fill="#141a3c"/>
+<g fill="#0c1026"><rect x="312" y="114" width="30" height="48"/><rect x="342" y="96" width="26" height="66"/><rect x="368" y="122" width="34" height="40"/><rect x="402" y="88" width="24" height="74"/><rect x="426" y="108" width="30" height="54"/></g>
+<g fill="#f3e6c0"><rect x="416" y="40" width="16" height="24"/><rect x="412" y="44" width="24" height="16"/></g>
+<rect x="382" y="28" width="6" height="134" fill="#5b3a2e"/><rect x="312" y="92" width="144" height="6" fill="#5b3a2e"/>
+<g><rect x="350" y="192" width="68" height="100" fill="#0d0b14"/><rect x="340" y="200" width="88" height="84" fill="#0d0b14"/><rect x="334" y="212" width="100" height="60" fill="#0d0b14"/><rect x="358" y="208" width="52" height="68" fill="#1c1826"/><rect x="350" y="220" width="68" height="44" fill="#1c1826"/><g id="disc"><rect x="372" y="228" width="24" height="28" fill="#c42a3a"/><rect x="368" y="232" width="32" height="20" fill="#c42a3a"/><rect x="382" y="240" width="4" height="4" fill="#0d0b14"/><rect x="388" y="232" width="8" height="4" fill="#f3e6c0"/><rect x="406" y="216" width="4" height="12" fill="#3a3350"/><rect x="402" y="212" width="4" height="4" fill="#3a3350"/></g>
+<g fill="#f3e6c0"><rect x="444" y="192" width="12" height="12"/><rect x="440" y="204" width="4" height="12"/><rect x="436" y="216" width="4" height="12"/><rect x="432" y="228" width="4" height="12"/><rect x="424" y="240" width="8" height="8" fill="#f2b84b"/></g></g>
+<g fill="#33264f" stroke="#5a4590" stroke-width="2">
+<rect x="19" y="127" width="128" height="54"/><rect x="157" y="127" width="128" height="54"/>
+<rect x="19" y="189" width="128" height="54"/><rect x="157" y="189" width="128" height="54"/>
+<rect x="19" y="251" width="266" height="28"/></g>
+</svg></div>
+<!-- MANGA -->
+<div class="p"><svg viewBox="0 0 480 320">
+<defs><pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1" fill="#000"/></pattern></defs>
+<rect width="480" height="320" fill="#fff"/>
+<g id="speed" stroke="#000"></g>
+<rect x="0" y="228" width="480" height="92" fill="url(#ht2)" opacity=".35"/>
+<path d="M312 20Q300 62 318 96Q380 116 448 100Q470 60 452 20Q380 4 312 20Z" fill="#fff" stroke="#000" stroke-width="3"/>
+<path d="M330 102L312 128L352 106Z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M331 100L349 104" stroke="#fff" stroke-width="5"/>
+<path d="M24 124h152l-5 24h-152z" fill="#000"/>
+<g fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="miter">
+<path d="M24 158h138l-6 66h-138z"/><path d="M172 158h138l-6 66h-138z"/><path d="M320 158h138l-6 66h-138z"/>
+<path d="M22 236h446l-4 34h-446z"/></g>
+<path id="burst" d="M408 262l10 18 20-12-6 20 26 2-22 12 14 18-24-6-4 22-14-20-16 18-2-24-24 6 16-18-22-12 26-4-8-22 20 12z" fill="#fff36b" stroke="#000" stroke-width="2" opacity="0"/>
+<g id="sfx"><text x="0" y="0" text-anchor="middle" font-family="Bangers" font-size="34" fill="#e3262b" stroke="#000" stroke-width="1.6" paint-order="stroke">ZAAA!</text></g>
+</svg></div>
+<!-- SIXTIES -->
+<div class="p"><svg viewBox="0 0 480 320">
+<rect width="480" height="320" fill="#f6a21c"/>
+<g id="rays"></g>
+<g transform="translate(396 70)"><circle r="52" fill="#19b5b0" stroke="#5b1a8a" stroke-width="3"/><circle r="40" fill="none" stroke="#fff36b" stroke-width="9"/><path d="M0 -40V40M0 0L-28 28M0 0L28 28" stroke="#fff36b" stroke-width="9" fill="none"/></g>
+<g id="daisy"><g fill="#fff" stroke="#5b1a8a" stroke-width="2"><ellipse rx="8" ry="15" cy="-15"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(45)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(90)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(135)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(180)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(225)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(270)"/><ellipse rx="8" ry="15" cy="-15" transform="rotate(315)"/></g><circle r="9" fill="#fff36b" stroke="#5b1a8a" stroke-width="2"/></g>
+<path d="M0 310Q60 298 120 310T240 310T360 310T480 310V320H0Z" fill="#e6297f"/><path d="M0 316Q60 306 120 316T240 316T360 316T480 316V320H0Z" fill="#5b1a8a"/>
+<rect x="16" y="121" width="218" height="26" rx="13" fill="#5b1a8a"/>
+<g stroke="#5b1a8a" stroke-width="3">
+<rect x="16" y="154" width="138" height="70" rx="28" fill="#fff36b"/><rect x="164" y="154" width="138" height="70" rx="28" fill="#19b5b0"/><rect x="312" y="154" width="104" height="70" rx="28" fill="#e6297f"/></g>
+<rect x="16" y="232" width="448" height="36" rx="18" fill="#5b1a8a" stroke="#fff36b" stroke-width="3"/>
+<g fill="#fff36b" stroke="#5b1a8a" stroke-width="3"><rect x="16" y="276" width="150" height="28" rx="14"/><rect x="176" y="276" width="288" height="28" rx="14"/></g>
+</svg></div>

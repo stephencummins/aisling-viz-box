@@ -1,0 +1,39 @@
+# B3 Organ (R-Jeb/setBfree-fm1, GPL) by R-Jeb, a tonewheel organ from setBfree, on Dinghy. Read from its
+# firmware/src (organ_core.h, dinghy.c) and README_ORGAN.md, 0.7.3. Not one of the box's own: a silent profile.
+match = silent
+name = B3 ORGAN
+
+# Its channels are fixed: 1 the upper manual, 2 the lower, 3 the pedals. Every CC but the drawbars works on any.
+channel = 1
+
+# Program Change n: setBfree's program n + 1 (the upper manual's registration)
+piece 1 = PROGRAM 1, pc 0
+piece 2 = PROGRAM 2, pc 1
+piece 3 = PROGRAM 3, pc 2
+piece 4 = PROGRAM 4, pc 3
+piece 5 = PROGRAM 5, pc 4
+piece 6 = PROGRAM 6, pc 5
+piece 7 = PROGRAM 7, pc 6
+piece 8 = PROGRAM 8, pc 7
+
+# Not the drawbars (their CCs run backwards: 127 pushes one in). The organ's playing controls instead. LESLIE is
+# three zones: up to 42 slow, to 85 stopped, then fast. It sends no CCs back on the FM-1, so nothing follows.
+knob 1 = SWELL, cc 11, start 127
+knob 2 = LESLIE, cc 1, start 64
+knob 3 = DRIVE, cc 93, start 76
+knob 4 = REVERB, cc 91, start 12
+
+# The pad: the Leslie across (slow, stopped, fast), the swell up
+pad across = LESLIE, cc 1
+pad up = SWELL, cc 11
+
+# On from 64
+effect 1 = VIBRATO, cc 31, on 127, off 0
+effect 2 = PERC, cc 80, on 127, off 0
+effect 3 = PERC SOFT, cc 81, on 127, off 0
+effect 4 = PERC FAST, cc 82, on 127, off 0
+effect 5 = PERC 2ND, cc 83, on 127, off 0
+effect 6 = OVERDRIVE, cc 65, on 127, off 0
+
+# Colours after its own tungsten
+theme = background #1A120A, text #F3E6D2, accent #FFBE5A, fader #2C1E12
