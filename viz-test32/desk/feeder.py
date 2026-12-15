@@ -6,7 +6,8 @@
 The box has no network and no clock. This finds it on USB by its name ("AISLING viz ..."), opens its serial port
 and sends lines the desk page understands (desk.h): the time once a minute, the weather every quarter of an hour
 (Open-Meteo, no account), and the lines printed by your own command, if the config names one (`extra_cmd`: any
-program that prints lines starting '!', such as `!P 5214|38`), every `extra_every` seconds.
+program that prints lines starting '!', such as `!P 5214|38`), every `extra_every` seconds. When that program
+prints several lines of one kind (three `!N` lines, say), the page shows them in turn, a minute each.
 The page's names for the place, its two counts and its row of lights come from the config's `labels`
 (`{"place": "Southend", "count1": "Plays", "count2": "Stars", "services": "Home"}`), nine letters each at most.
 
@@ -94,6 +95,8 @@ def extra(c):
 def main():
     fd, port = None, None
     held = {}                  # the last good line of each kind, sent again whenever the box comes back
+    turns = {}                 # kinds the command gave several lines of: shown in turn, a minute each
+    turn = 0
     due = {"time": 0, "weather": 0, "extra": 0}
     log("feeder started; config", CONFIG)
     while True:
@@ -132,13 +135,27 @@ def main():
             if c["extra_cmd"] and now >= due["extra"]:
                 due["extra"] = now + c["extra_every"]
                 try:
+                    kinds = {}
                     for l in extra(c):
-                        held[l[1:4] if l[1] == "L" else l[1]] = l
-                        fresh.append(l)
+                        kinds.setdefault(l[1:4] if l[1] == "L" else l[1], []).append(l)
+                    for k, ls in kinds.items():
+                        if len(ls) > 1:
+                            turns[k] = ls
+                            ls = [ls[turn % len(ls)]]
+                        else:
+                            turns.pop(k, None)
+                        if held.get(k) != ls[0] or k not in turns:
+                            held[k] = ls[0]
+                            fresh.append(ls[0])
                 except Exception as e:
                     log("extra_cmd:", e)
             if now >= due["time"]:
                 due["time"] = now + 60 - (now % 60) + 0.5   # just after each minute turns
+                turn += 1
+                for k, ls in turns.items():
+                    if held.get(k) != ls[turn % len(ls)]:
+                        held[k] = ls[turn % len(ls)]
+                        fresh.append(held[k])
                 fresh.insert(0, "!T " + datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
             for l in fresh:
                 os.write(fd, (l + "\n").encode())
