@@ -9,7 +9,7 @@
 const char *const SET_PALETTES[SET_N_PALETTES] = {"heather", "atlantic", "kells", "evening"};
 const char *const SET_GROUNDS[SET_N_GROUNDS] = {"vellum", "night", "mist"};
 const char *const SET_LOOKS[LOOK_N] = {"dark", "light"};   // (test 17)
-const char *const SET_DESKS[SET_N_DESKS] = {"gnomes", "brocquy", "lofi", "manga", "sixties"};   // (test 31)
+const char *const SET_DESKS[SET_N_DESKS] = {"eighties", "brocquy", "lofi", "manga", "sixties", "elite"};   // (test 31; eighties was gnomes until test 32)
 const char *const SET_PADS[SET_N_PADS] = {"Filter", "Wet", "Energy", "Chorus"};
 const uint8_t SET_SPEEDS_MHZ[SET_N_SPEEDS] = {15, 20, 30};
 
@@ -96,7 +96,8 @@ static int one(const char *name, const char *v, settings_t *s, const char **why)
         return SET_LOOK;
     }
     if (same_word(name, "desk")) {   // (test 31) a file from before it has no such line, and the look stays
-        *why = "should be gnomes, brocquy or lofi";
+        *why = "should be eighties, brocquy, lofi, manga, sixties or elite";
+        if (same_word(v, "gnomes")) v = "eighties";   // the look it took the place of
         if ((i = index_of(v, SET_DESKS, SET_N_DESKS)) < 0) return -1;
         s->desk = (uint8_t)i;
         return SET_DESK;
@@ -248,7 +249,7 @@ size_t settings_format(const settings_t *s, const char *gamma_name, char *out, s
     put(&t, "# The box's own pages (the strip, the FM-1's page, the effects, the pad, the card, calibration):\n"
             "# dark, or light (the same colours, deeper, on white). The landscape keeps its ground.\nlook = %s\n\n",
         SET_LOOKS[s->look < LOOK_N ? s->look : LOOK_DARK]);
-    put(&t, "# The desk page's look (the clock and numbers a Mac feeds it): gnomes, brocquy or lofi.\ndesk = %s\n\n",
+    put(&t, "# The desk page's look (the clock and numbers a Mac feeds it): eighties, brocquy, lofi, manga, sixties or elite.\ndesk = %s\n\n",
         SET_DESKS[s->desk < SET_N_DESKS ? s->desk : 0]);
     put(&t, "# The panel, as the calibration page sets it. chip leaves a setting at the chip's own value.\n"
             "# vcom: VCOM's register, 0x00 to 0x80 (VCOM = -2 + vcom / 64 volts).\n");

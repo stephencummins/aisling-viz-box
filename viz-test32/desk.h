@@ -12,7 +12,7 @@
 //   !M 24|1                             services up | down, shown as a row of lights
 //   !L 0|Southend                       a name: 0 the place, 1 and 2 the two counts, 3 the services
 //
-// Three looks, after Lo-FM's record sleeves: gnomes, le Brocquy, lo-fi. A look is a 480 x 320 picture in 256
+// Six looks: eighties, le Brocquy, lo-fi, manga, sixties, elite. A look is a 480 x 320 picture in 256
 // colours (flash, 154 KB) and three typefaces (a clock's digits, a big and a small hand), all in desk_art.c, which
 // desk/make_assets.py writes. Nothing here holds a frame: a row is put together (the picture, then the words over
 // it) and sent. The box has almost no RAM to spare (a few hundred bytes), so the row, the look's colours and the
@@ -27,7 +27,7 @@
 
 #define DESK_W 480
 #define DESK_H 320
-#define DESK_THEMES 5
+#define DESK_THEMES 6
 
 // A glyph: where its pixels start in the face's data, its size, where it sits from the pen and the line's top, and
 // how far the pen moves. Pixels are 16 levels of cover, two to a byte, each row starting on a byte.

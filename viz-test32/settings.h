@@ -24,7 +24,7 @@ extern const char *const SET_GROUNDS[SET_N_GROUNDS];     // land.c's GROUNDS
 extern const char *const SET_PADS[SET_N_PADS];           // perf.c's PAD_NAME
 extern const uint8_t SET_SPEEDS_MHZ[SET_N_SPEEDS];       // main.c's SPEEDS_MHZ
 extern const char *const SET_LOOKS[LOOK_N];              // (test 17) look.h's looks, in its order
-#define SET_N_DESKS 5
+#define SET_N_DESKS 6
 extern const char *const SET_DESKS[SET_N_DESKS];          // (test 31) the desk page's looks, in desk.c's order
 
 typedef struct {

@@ -27,8 +27,8 @@ static void save(const char *path) {
     fclose(f);
 }
 static const char *FIRST[] = {"!L 0|Southend", "!L 1|Plays", "!L 2|AISLING", "!L 3|Mini", "!T 2026-12-14 21:47:05", "!W 6|light rain|rain|Dry by 23:00", "!H 02:14",
-                              "!N 09:30|Team call", "!P 5214|38", "!A 1206|9", "!M 11|1"};
-static const char *LATER[] = {"!L 1|Listens", "!L 3|","!W -2|snow showers|snow|Clear by 04:00", "!H 14:41", "!N 14:00|A much longer title than fits",
+                              "!N 09:30|Team call", "!P 451299|28", "!A 803|27", "!M 11|1"};
+static const char *LATER[] = {"!L 1|Listens", "!L 3|","!W -2|snow showers|snow|Clear by 04:00", "!H 14:41", "!N New|Only Murders in the Building and then some more",
                               "!P 1005300|0", "!A 1207|10", "!M 30|0"};
 
 int main(int argc, char **argv) {

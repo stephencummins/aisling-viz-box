@@ -16,7 +16,7 @@ TEXT = [chr(c) for c in range(32, 127)] + ["°", "·"]   # the box's codes 32..1
 CLOCK = [chr(c) for c in range(0x2d, 0x3b)]   # - . / 0-9 : (the dash for a clock not yet set)
 # name, dither, then (file, weight or None, pixels, smooth) for the clock, the big and the small face
 LOOKS = [
-    ("gnomes", False, ("Fredoka.ttf", 600, 88, True), ("Fredoka.ttf", 600, 21, True), ("Fredoka.ttf", 500, 15, True)),
+    ("eighties", False, ("Orbitron.ttf", 900, 70, True), ("Rajdhani-Bold.ttf", None, 24, True), ("Rajdhani-SemiBold.ttf", None, 17, True)),
     ("le brocquy", True, ("CormorantGaramond.ttf", 400, 100, True), ("CormorantGaramond.ttf", 600, 24, True),
      ("CormorantGaramond.ttf", 600, 17, True)),
     ("lo-fi", False, ("Jersey10-Regular.ttf", None, 90, False), ("Jersey10-Regular.ttf", None, 30, False),
@@ -26,20 +26,21 @@ LOOKS = [
     # a fourth face: the clock's again, fattened by so many pixels all round, for its outline and shadows
     ("sixties", False, ("BagelFatOne-Regular.ttf", None, 92, True), ("BagelFatOne-Regular.ttf", None, 24, True),
      ("Fredoka.ttf", 600, 15, True), ("BagelFatOne-Regular.ttf", None, 92, True, 4)),
+    ("elite", False, ("Rajdhani-Bold.ttf", None, 104, True), ("Rajdhani-Bold.ttf", None, 24, True), ("Rajdhani-SemiBold.ttf", None, 17, True)),
 ]
 
 
 # Each look's moving part: the patch of the picture it lives in (x, y, w, h) and how many more frames of it there are
-# (bg.html#1 .. #n). The gnome's arms; the chime and its blot; the record.
+# (bg.html#1 .. #n). The eighties' sun; the chime and its blot; the record.
 # The manga's sound word; the sixties' daisy.
-PATCH = [(324, 190, 156, 72, 1), (352, 0, 128, 264, 6), (332, 190, 104, 104, 3), (330, 258, 150, 62, 2),
-         (416, 117, 64, 66, 3)]
+PATCH = [(338, 196, 124, 54, 3), (352, 0, 128, 264, 6), (332, 190, 104, 104, 3), (330, 258, 150, 62, 2),
+         (416, 117, 64, 66, 3), (338, 150, 128, 122, 3)]
 
 
 def shoot(frame):
     out = os.path.join(tempfile.mkdtemp(), "bg.png")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=520,1720", "--virtual-time-budget=3000", "--screenshot=" + out,
+                    "--window-size=520,2060", "--virtual-time-budget=3000", "--screenshot=" + out,
                     "file://" + os.path.join(HERE, "bg.html") + "#%d" % frame],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     im = Image.open(out).convert("RGB")

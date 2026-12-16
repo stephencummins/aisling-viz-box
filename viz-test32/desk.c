@@ -27,26 +27,30 @@ typedef struct {
     const char *label;
 } item_t;
 
-// ---- the three looks ------------------------------------------------------------------------------------------
-#define NAVY RGB(31, 45, 80)
-static const item_t GNOMES[] = {
-    {S_CLOCK, F_CLOCK, 16, -6, 282, 0, NAVY, 0},
-    {S_DATE, F_SMALL, 24, 104, 270, 0, NAVY, 0},
-    {S_WX_HEAD, F_BIG, 318, 16, 146, 0, NAVY, 0},
-    {S_WX_LINE, F_SMALL, 318, 44, 146, 0, NAVY, 0},
-    {S_WX_LINE2, F_SMALL, 318, 64, 146, 0, NAVY, 0},
-    {S_LABEL, F_SMALL, 29, 177, 80, 0, NAVY, "NEXT"},
-    {S_NEXT_HEAD, F_BIG, 29, 196, 80, 0, NAVY, 0},
-    {S_NEXT_LINE, F_SMALL, 29, 224, 80, 0, NAVY, 0},
-    {S_LAB_A, F_SMALL, 133, 177, 80, UPPER, NAVY, 0},
-    {S_PLAYS, F_BIG, 133, 196, 80, 0, NAVY, 0},
-    {S_PLAYS_SUB, F_SMALL, 133, 224, 80, 0, NAVY, 0},
-    {S_LAB_B, F_SMALL, 237, 177, 80, UPPER, NAVY, 0},
-    {S_DL, F_BIG, 237, 196, 80, 0, NAVY, 0},
-    {S_DL_SUB, F_SMALL, 237, 224, 80, 0, NAVY, 0},
-    {S_LAB_UP, F_SMALL, 30, 273, 40, UPPER, NAVY, 0},
-    {S_LIGHTS, 0, 72, 276, 180, 0, 0, 0},
-    {S_MINI, F_SMALL, 252, 273, 62, RIGHT, NAVY, 0},
+// ---- the looks ------------------------------------------------------------------------------------------
+// (test 32) Eighties: neon on a night sky. The clock is drawn twice, a cyan one behind the pink.
+#define HOT RGB(255, 46, 154)
+#define CYAN RGB(25, 227, 255)
+#define PALE RGB(244, 236, 255)
+static const item_t EIGHTIES[] = {
+    {S_CLOCK, F_CLOCK, 21, 13, 284, 0, CYAN, 0},
+    {S_CLOCK, F_CLOCK, 18, 10, 284, 0, HOT, 0},
+    {S_DATE, F_SMALL, 22, 102, 270, UPPER | TRACK(2), CYAN, 0},
+    {S_WX_HEAD, F_BIG, 317, 15, 146, 0, PALE, 0},
+    {S_WX_LINE, F_SMALL, 317, 44, 146, 0, CYAN, 0},
+    {S_WX_LINE2, F_SMALL, 317, 64, 146, 0, CYAN, 0},
+    {S_LABEL, F_SMALL, 29, 136, 44, TRACK(1), HOT, "NEXT"},
+    {S_NEXT_HEAD, F_BIG, 78, 130, 120, 0, CYAN, 0},
+    {S_NEXT_LINE, F_BIG, 29, 155, 284, 0, PALE, 0},
+    {S_LAB_A, F_SMALL, 27, 198, 63, UPPER | TRACK(1), HOT, 0},
+    {S_PLAYS_SUB, F_SMALL, 89, 198, 71, RIGHT, CYAN, 0},
+    {S_PLAYS, F_BIG, 27, 219, 130, 0, PALE, 0},
+    {S_LAB_B, F_SMALL, 183, 198, 63, UPPER | TRACK(1), HOT, 0},
+    {S_DL_SUB, F_SMALL, 245, 198, 71, RIGHT, CYAN, 0},
+    {S_DL, F_BIG, 183, 219, 130, 0, PALE, 0},
+    {S_LAB_UP, F_SMALL, 29, 272, 40, UPPER | TRACK(1), HOT, 0},
+    {S_LIGHTS, 0, 74, 276, 120, 0, 0, 0},
+    {S_MINI, F_SMALL, 198, 272, 116, RIGHT, CYAN, 0},
 };
 #define INK RGB(43, 42, 40)
 #define ASH RGB(107, 102, 94)
@@ -59,12 +63,12 @@ static const item_t BROCQUY[] = {
     {S_LAB_B, F_SMALL, 334, 22, 84, UPPER | TRACK(2), ASH, 0},
     {S_DL, F_BIG, 334, 38, 80, 0, INK, 0},
     {S_DL_SUB, F_SMALL, 334, 66, 80, 0, INK, 0},
-    {S_LAB_PLACE, F_SMALL, 28, 176, 140, UPPER | TRACK(2), ASH, 0},
-    {S_WX_HEAD, F_BIG, 28, 194, 152, 0, INK, 0},
-    {S_WX_LINE, F_SMALL, 28, 224, 152, 0, INK, 0},
-    {S_LABEL, F_SMALL, 186, 176, 140, UPPER | TRACK(2), ASH, "Next"},
-    {S_NEXT_HEAD, F_BIG, 186, 194, 150, 0, INK, 0},
-    {S_NEXT_LINE, F_SMALL, 186, 224, 150, 0, INK, 0},
+    {S_LABEL, F_SMALL, 28, 154, 52, UPPER | TRACK(2), ASH, "Next"},
+    {S_NEXT_HEAD, F_BIG, 84, 147, 100, 0, INK, 0},
+    {S_NEXT_LINE, F_BIG, 28, 173, 330, 0, INK, 0},
+    {S_LAB_PLACE, F_SMALL, 28, 212, 140, UPPER | TRACK(2), ASH, 0},
+    {S_WX_HEAD, F_BIG, 28, 228, 170, 0, INK, 0},
+    {S_WX_LINE, F_SMALL, 204, 235, 154, 0, INK, 0},
     {S_LAB_UP, F_SMALL, 28, 270, 56, UPPER | TRACK(2), ASH, 0},
     {S_LIGHTS, 0, 90, 272, 92, 0, 0, 0},
     {S_MINI, F_SMALL, 186, 270, 180, 0, INK, 0},
@@ -73,18 +77,18 @@ static const item_t BROCQUY[] = {
 #define LILAC RGB(201, 184, 232)
 static const item_t LOFI[] = {
     {S_CLOCK, F_CLOCK, 18, -14, 270, 0, AMBER, 0},
-    {S_DATE, F_SMALL, 20, 94, 260, TRACK(2), LILAC, 0},
-    {S_WX_HEAD, F_BIG, 27, 124, 114, 0, AMBER, 0},
-    {S_WX_LINE, F_SMALL, 27, 154, 114, 0, LILAC, 0},
-    {S_NEXT_HEAD, F_BIG, 165, 124, 114, 0, AMBER, 0},
-    {S_NEXT_LINE, F_SMALL, 165, 154, 114, 0, LILAC, 0},
-    {S_PLAYS, F_BIG, 27, 186, 114, 0, AMBER, 0},
-    {S_PLAYS_SUB, F_SMALL, 27, 216, 114, 0, LILAC, 0},
-    {S_DL, F_BIG, 165, 186, 114, 0, AMBER, 0},
-    {S_DL_SUB, F_SMALL, 165, 216, 114, 0, LILAC, 0},
-    {S_LAB_UP, F_SMALL, 27, 253, 40, 0, LILAC, 0},
-    {S_LIGHTS, 0, 66, 259, 130, 0, 0, 0},
-    {S_MINI, F_SMALL, 200, 253, 78, RIGHT, LILAC, 0},
+    {S_DATE, F_SMALL, 20, 92, 260, TRACK(2), LILAC, 0},
+    {S_NEXT_HEAD, F_SMALL, 27, 121, 250, 0, LILAC, 0},
+    {S_NEXT_LINE, F_BIG, 27, 137, 250, 0, AMBER, 0},
+    {S_WX_HEAD, F_BIG, 27, 179, 114, 0, AMBER, 0},
+    {S_WX_LINE, F_SMALL, 27, 209, 114, 0, LILAC, 0},
+    {S_PLAYS, F_BIG, 165, 179, 114, 0, AMBER, 0},
+    {S_PLAYS_SUB, F_SMALL, 165, 209, 114, 0, LILAC, 0},
+    {S_DL, F_BIG, 27, 241, 114, 0, AMBER, 0},
+    {S_DL_SUB, F_SMALL, 27, 271, 114, 0, LILAC, 0},
+    {S_LAB_UP, F_SMALL, 165, 247, 44, 0, LILAC, 0},
+    {S_MINI, F_SMALL, 213, 247, 66, RIGHT, LILAC, 0},
+    {S_LIGHTS, 0, 166, 273, 112, 0, 0, 0},
 };
 // (test 32) Manga: black on white with one red. The clock is drawn twice, a red one behind the black.
 #define BLACK RGB(0, 0, 0)
@@ -97,18 +101,18 @@ static const item_t MANGA[] = {
     {S_WX_HEAD, F_BIG, 326, 22, 126, 0, BLACK, 0},
     {S_WX_LINE, F_SMALL, 320, 54, 138, 0, BLACK, 0},
     {S_WX_LINE2, F_SMALL, 320, 72, 138, 0, BLACK, 0},
-    {S_LABEL, F_SMALL, 34, 160, 112, 0, BLACK, "NEXT"},
-    {S_NEXT_HEAD, F_BIG, 34, 178, 112, 0, BLACK, 0},
-    {S_NEXT_LINE, F_SMALL, 32, 206, 112, 0, BLACK, 0},
-    {S_LAB_A, F_SMALL, 182, 160, 112, 0, BLACK, 0},
-    {S_PLAYS, F_BIG, 182, 178, 112, 0, BLACK, 0},
-    {S_PLAYS_SUB, F_SMALL, 180, 206, 112, 0, RED, 0},
-    {S_LAB_B, F_SMALL, 330, 160, 112, 0, BLACK, 0},
-    {S_DL, F_BIG, 330, 178, 112, 0, BLACK, 0},
-    {S_DL_SUB, F_SMALL, 328, 206, 112, 0, RED, 0},
-    {S_LAB_UP, F_SMALL, 34, 245, 44, 0, BLACK, 0},
-    {S_LIGHTS, 0, 84, 246, 240, 0, 0, 0},
-    {S_MINI, F_SMALL, 330, 245, 126, RIGHT, RED, 0},
+    {S_LABEL, F_SMALL, 34, 156, 60, 0, RED, "NEXT"},
+    {S_NEXT_HEAD, F_BIG, 32, 169, 86, 0, BLACK, 0},
+    {S_NEXT_LINE, F_BIG, 126, 161, 320, 0, BLACK, 0},
+    {S_PLAYS, F_BIG, 32, 213, 112, 0, BLACK, 0},
+    {S_LAB_A, F_SMALL, 150, 211, 78, 0, BLACK, 0},
+    {S_PLAYS_SUB, F_SMALL, 150, 229, 78, 0, RED, 0},
+    {S_DL, F_BIG, 254, 213, 112, 0, BLACK, 0},
+    {S_LAB_B, F_SMALL, 372, 211, 78, 0, BLACK, 0},
+    {S_DL_SUB, F_SMALL, 372, 229, 78, 0, RED, 0},
+    {S_LAB_UP, F_SMALL, 32, 267, 44, 0, BLACK, 0},
+    {S_LIGHTS, 0, 80, 268, 150, 0, 0, 0},
+    {S_MINI, F_SMALL, 234, 267, 78, RIGHT, RED, 0},
 };
 // (test 32) Sixties: the clock four times over, the fat face in purple and pink behind the yellow.
 #define PURPLE RGB(91, 26, 138)
@@ -120,30 +124,55 @@ static const item_t SIXTIES[] = {
     {S_CLOCK, F_FAT, 14, -22, 300, 0, PURPLE, 0},
     {S_CLOCK, F_CLOCK, 18, -18, 300, 0, YELLOW, 0},
     {S_DATE, F_SMALL, 30, 124, 196, 0, YELLOW, 0},
-    {S_LABEL, F_SMALL, 32, 156, 112, 0, PINK, "NEXT"},
-    {S_NEXT_HEAD, F_BIG, 32, 170, 112, 0, PURPLE, 0},
-    {S_NEXT_LINE, F_SMALL, 32, 203, 112, 0, PURPLE, 0},
-    {S_LAB_A, F_SMALL, 180, 156, 112, UPPER, YELLOW, 0},
-    {S_PLAYS, F_BIG, 180, 170, 112, 0, WHITE, 0},
-    {S_PLAYS_SUB, F_SMALL, 180, 203, 112, 0, PURPLE, 0},
-    {S_LAB_B, F_SMALL, 326, 156, 80, UPPER, YELLOW, 0},
-    {S_DL, F_BIG, 326, 170, 82, 0, WHITE, 0},
-    {S_DL_SUB, F_SMALL, 326, 203, 80, 0, YELLOW, 0},
-    {S_LAB_UP, F_SMALL, 32, 241, 44, UPPER, YELLOW, 0},
-    {S_LIGHTS, 0, 80, 243, 240, 0, 0, 0},
-    {S_MINI, F_SMALL, 326, 241, 126, RIGHT, YELLOW, 0},
-    {S_WX_HEAD, F_SMALL, 30, 281, 124, 0, PURPLE, 0},
-    {S_WX_LINE2, F_SMALL, 190, 281, 262, 0, PURPLE, 0},
+    {S_LABEL, F_SMALL, 36, 158, 48, 0, PINK, "NEXT"},
+    {S_NEXT_HEAD, F_BIG, 86, 149, 120, 0, PURPLE, 0},
+    {S_NEXT_LINE, F_BIG, 34, 174, 368, 0, PURPLE, 0},
+    {S_PLAYS, F_BIG, 30, 216, 118, 0, WHITE, 0},
+    {S_LAB_A, F_SMALL, 150, 214, 76, RIGHT | UPPER, YELLOW, 0},
+    {S_PLAYS_SUB, F_SMALL, 150, 231, 76, RIGHT, PURPLE, 0},
+    {S_DL, F_BIG, 258, 216, 118, 0, WHITE, 0},
+    {S_LAB_B, F_SMALL, 378, 214, 76, RIGHT | UPPER, YELLOW, 0},
+    {S_DL_SUB, F_SMALL, 378, 231, 76, RIGHT, YELLOW, 0},
+    {S_LAB_UP, F_SMALL, 32, 260, 44, UPPER, YELLOW, 0},
+    {S_LIGHTS, 0, 80, 263, 240, 0, 0, 0},
+    {S_MINI, F_SMALL, 326, 260, 126, RIGHT, YELLOW, 0},
+    {S_WX_HEAD, F_SMALL, 30, 289, 124, 0, PURPLE, 0},
+    {S_WX_LINE2, F_SMALL, 190, 289, 262, 0, PURPLE, 0},
+};
+// (test 32) Elite: Stephen's SMK-37 Elite. A grey panel, cream pads, orange knobs; the clock on its little screen.
+#define ORANGE RGB(238, 104, 46)
+#define RUST RGB(204, 78, 26)
+#define CREAM RGB(244, 240, 230)
+#define CHAR RGB(40, 41, 46)
+static const item_t ELITE[] = {
+    {S_CLOCK, F_CLOCK, 28, -8, 262, 0, ORANGE, 0},
+    {S_DATE, F_SMALL, 20, 107, 270, UPPER | TRACK(2), CREAM, 0},
+    {S_WX_HEAD, F_BIG, 317, 15, 146, 0, CHAR, 0},
+    {S_WX_LINE, F_SMALL, 317, 44, 146, 0, CHAR, 0},
+    {S_WX_LINE2, F_SMALL, 317, 64, 146, 0, RUST, 0},
+    {S_LABEL, F_SMALL, 29, 134, 44, TRACK(1), RUST, "NEXT"},
+    {S_NEXT_HEAD, F_BIG, 78, 128, 120, 0, RUST, 0},
+    {S_NEXT_LINE, F_BIG, 29, 151, 284, 0, CHAR, 0},
+    {S_LAB_A, F_SMALL, 27, 189, 63, UPPER | TRACK(1), RUST, 0},
+    {S_PLAYS_SUB, F_SMALL, 89, 189, 71, RIGHT, CHAR, 0},
+    {S_PLAYS, F_BIG, 27, 208, 130, 0, CHAR, 0},
+    {S_LAB_B, F_SMALL, 183, 189, 63, UPPER | TRACK(1), RUST, 0},
+    {S_DL_SUB, F_SMALL, 245, 189, 71, RIGHT, CHAR, 0},
+    {S_DL, F_BIG, 183, 208, 130, 0, CHAR, 0},
+    {S_LAB_UP, F_SMALL, 29, 246, 40, UPPER | TRACK(1), CREAM, 0},
+    {S_LIGHTS, 0, 74, 250, 130, 0, 0, 0},
+    {S_MINI, F_SMALL, 206, 246, 108, RIGHT, ORANGE, 0},
 };
 #define COUNT(a) ((int)(sizeof(a) / sizeof((a)[0])))
 // The little lights for the Mini's services: a shape, its size and step, and the colours for up and down.
 typedef struct { uint8_t shape, w, h, step; uint16_t up, down; } lights_t;   // shape 0 dot, 1 stroke, 2 block, 3 ring, 4 daisy
 static const struct { const item_t *items; int n; bool upper; lights_t lights; } LOOK[DESK_THEMES] = {
-    {GNOMES, COUNT(GNOMES), false, {0, 8, 8, 11, RGB(31, 138, 76), RGB(214, 50, 58)}},
+    {EIGHTIES, COUNT(EIGHTIES), false, {2, 6, 12, 10, RGB(57, 255, 136), RGB(255, 59, 92)}},
     {BROCQUY, COUNT(BROCQUY), false, {1, 2, 13, 7, INK, RGB(184, 67, 47)}},
     {LOFI, COUNT(LOFI), true, {2, 8, 10, 9, RGB(111, 208, 140), RGB(255, 90, 106)}},
     {MANGA, COUNT(MANGA), true, {3, 12, 12, 16, WHITE, RED}},
     {SIXTIES, COUNT(SIXTIES), false, {4, 11, 11, 15, WHITE, RGB(168, 150, 190)}},
+    {ELITE, COUNT(ELITE), false, {0, 9, 9, 13, CREAM, ORANGE}},   // a cream pad is up, an orange one down
 };
 // The sixties' daisy, 11 by 11: P a petal, C its middle.
 static const char DAISY[11][12] = {"....PPP....", ".PP.PPP.PP.", ".PPP.P.PPP.", "..PPCCCPP..", "PP.CCCCC.PP", "PPPCCCCCPPP",
@@ -159,7 +188,7 @@ static struct {
     uint32_t set_ms;
     bool wx;
     int8_t temp;
-    char cond[20], cond_short[10], wx_line[24], hw[6], next_time[6], next_title[24];
+    char cond[20], cond_short[10], wx_line[24], hw[6], next_time[6], next_title[40];
     long plays, plays_today, dl, dl_today;   // -1: not known
     int16_t up, down;                        // -1: not known
     char lab[4][10];                         // the place, the two counts, the services ("!L 0|Southend")
@@ -254,8 +283,8 @@ static void words(int slot, uint32_t now_ms, char *o, size_t n) {
     }
     case S_MINI: {
         char st[16] = "";
-        if (in.down > 0) snprintf(st, sizeof st, theme == 3 ? "%d down!" : theme == 4 ? "%d down, man" : "%d down", in.down);
-        else if (in.down == 0) snprintf(st, sizeof st, theme == 3 ? "all up!" : theme == 4 ? "all groovy" : "all up");
+        if (in.down > 0) snprintf(st, sizeof st, theme == 0 ? "%d down, bogus" : theme == 3 ? "%d down!" : theme == 4 ? "%d down, man" : "%d down", in.down);
+        else if (in.down == 0) snprintf(st, sizeof st, theme == 0 ? "all rad" : theme == 3 ? "all up!" : theme == 4 ? "all groovy" : "all up");
         if (theme == 0 || theme >= 3) snprintf(o, n, "%s", st);
         else if (theme == 1) {
             if (st[0] && in.hw[0]) snprintf(o, n, "%s " DOT " high water %s", st, in.hw);
@@ -374,10 +403,7 @@ static uint32_t aprev;   // the step last drawn
 // Which frame of the look's moving part a step shows (0: the picture as it is).
 static int mv_frame(uint32_t s) {
     switch (theme) {
-    case 0: {   // the gnome waves for a second and a half, every nine seconds
-        uint32_t t = s % 90;
-        return t < 15 && (t / 3) % 2 == 0 ? 1 : 0;
-    }
+    case 0: return (int)((s / 3) % 4);   // the sun's bars slide down it: one bar's pitch in a little over a second
     case 1: {   // a gust swings the chime twice, then it hangs while the blot glows and fades
         static const uint8_t SWING[8] = {1, 2, 1, 0, 3, 4, 3, 0}, REST[8] = {0, 6, 6, 0, 0, 5, 5, 0};
         uint32_t t = s % 150;
@@ -388,38 +414,11 @@ static int mv_frame(uint32_t s) {
         uint32_t t = s % 70;
         return t < 2 ? 1 : t < 7 ? 2 : t < 9 ? 1 : 0;
     }
-    default: return (int)((s / 3) % 4);   // the daisy turns: a petal's width in a little over a second
+    case 4: return (int)((s / 3) % 4);   // the daisy turns: a petal's width in a little over a second
+    default: return (int)((s / 6) % 4);   // the elite's four faders ride up and down
     }
 }
 
-// The gnomes' snow. A flake falls down its own band, drifting a little from side to side.
-typedef struct { int16_t x, top, bot; uint8_t speed, size, phase; } flake_t;   // speed: pixels in 8 steps
-static const flake_t FLAKES[] = {
-    {22, 0, 166, 9, 3, 0},    {58, 0, 166, 13, 2, 90},  {96, 0, 166, 8, 2, 31},   {131, 0, 166, 11, 3, 140},
-    {168, 0, 166, 14, 2, 63}, {204, 0, 166, 9, 2, 111}, {239, 0, 166, 12, 3, 17}, {272, 0, 166, 10, 2, 77},
-    {294, 96, 166, 9, 2, 5},  {342, 98, 300, 12, 3, 40}, {381, 98, 300, 9, 2, 150}, {420, 98, 300, 14, 2, 99},
-    {452, 98, 300, 10, 3, 60}, {470, 98, 300, 12, 2, 123},
-};
-static const int8_t DRIFT[16] = {0, 1, 2, 3, 3, 3, 2, 1, 0, -1, -2, -3, -3, -3, -2, -1};
-static void flake_at(const flake_t *f, uint32_t s, int *x, int *y) {
-    uint32_t span = (uint32_t)(f->bot - f->top);
-    *y = f->top + (int)((f->phase * 7u + s * f->speed / 8u) % span);
-    *x = f->x + DRIFT[(s / 5 + f->phase) & 15];
-}
-static void snow_row(uint16_t *buf, int x0, int w, int y) {
-    uint16_t white = desk_tone(0xFFFF);
-    for (int i = 0; i < COUNT(FLAKES); i++) {
-        const flake_t *f = &FLAKES[i];
-        int fx, fy;
-        flake_at(f, astep, &fx, &fy);
-        if (y < fy || y >= fy + f->size) continue;
-        bool edge = f->size == 3 && y != fy + 1;   // a 3-pixel flake is a small cross
-        for (int k = edge ? 1 : 0; k < (edge ? 2 : f->size); k++) {
-            int x = fx + k - x0;
-            if (x >= 0 && x < w) buf[x] = white;
-        }
-    }
-}
 // Lo-fi's window lights: each on about three steps in four, changing every couple of seconds in its own time.
 static const struct { int16_t x, y; } LIGHTS[] = {{318, 122}, {330, 134}, {348, 104}, {356, 120}, {348, 138}, {376, 130},
                                                   {390, 144}, {408, 96},  {416, 116}, {408, 136}, {434, 118}, {444, 142}};
@@ -447,8 +446,7 @@ static void moving_row(uint16_t *buf, int x0, int w, int y) {
         int a = m->x > x0 ? m->x : x0, b = m->x + m->w < x0 + w ? m->x + m->w : x0 + w;
         for (int x = a; x < b; x++) buf[x - x0] = pal[p[x - m->x]];
     }
-    if (theme == 0) snow_row(buf, x0, w, y);
-    else if (theme == 2) lights_on_row(buf, x0, w, y);
+    if (theme == 2) lights_on_row(buf, x0, w, y);
 }
 
 static void paint(int x0, int y0, int w, int h) {
@@ -477,23 +475,7 @@ static void move(void) {
     const desk_patch_t *m = &desk_art[theme].mv;
     uint32_t was = aprev, now = astep;
     if (mv_frame(was) != mv_frame(now)) paint(m->x, m->y, m->w, m->h);
-    if (theme == 0) {
-        for (int i = 0; i < COUNT(FLAKES); i++) {
-            const flake_t *f = &FLAKES[i];
-            int ax, ay, bx, by;
-            flake_at(f, was, &ax, &ay);
-            flake_at(f, now, &bx, &by);
-            if (ax == bx && ay == by) continue;
-            int dx = bx - ax, dy = by - ay;
-            if (dx > -8 && dx < 8 && dy > -8 && dy < 8) {   // one patch for both when they are close
-                int x = ax < bx ? ax : bx, y = ay < by ? ay : by;
-                paint(x, y, (dx < 0 ? -dx : dx) + f->size, (dy < 0 ? -dy : dy) + f->size);
-            } else {
-                paint(ax, ay, f->size, f->size);
-                paint(bx, by, f->size, f->size);
-            }
-        }
-    } else if (theme == 2) {
+    if (theme == 2) {
         for (int i = 0; i < COUNT(LIGHTS); i++)
             if (light_on(i, was) != light_on(i, now)) paint(LIGHTS[i].x, LIGHTS[i].y, LIGHT_PX, LIGHT_PX);
     }

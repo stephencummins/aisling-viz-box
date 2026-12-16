@@ -1,7 +1,10 @@
 # AISLING visualiser, test 32
 
-Test 31 with **two more looks for the desk page: manga and sixties.** Five in all now; a tap anywhere but the clock
-goes round them (gnomes, le Brocquy, lo-fi, manga, sixties). Nothing else is changed.
+Test 31 with **new looks for the desk page: manga, sixties and elite (an SMK-37 Elite: grey panel, cream pads,
+orange knobs, its faders riding), and eighties in place of gnomes.** Six in all; a tap anywhere but the clock goes
+round them (eighties, le Brocquy, lo-fi, manga, sixties, elite). In every look **Next has
+a wide card of its own**, its title in the big face (a title of up to 39 letters is kept), with the two counts in
+two cards under it.
 
 Stephen, shown a steampunk sketch and a manga one: "like the manga, not steampunk, make that hippie and 1960s".
 
@@ -66,10 +69,12 @@ goes away. To run it at login on a Mac, a LaunchAgent with `RunAtLoad` and `Keep
 
 ## The page
 
-- **Three looks**, after Lo-FM's record sleeves: **gnomes** (snow falls, the gnome waves), **le Brocquy** (a wind
+- **The first three looks**: **eighties** (neon on a night sky, the bars slide down the sun), **le Brocquy** (a wind
   chime swings in gusts, the blot glows and fades), **lo-fi** (the record turns, the window lights come and go).
-- **A tap on the clock** goes to the landscape. **A tap anywhere else** is the next look, which is kept in
-  `SETTINGS.TXT` (`desk = gnomes`, `brocquy` or `lofi`). Keys: `K` the page, `L` the next look.
+- **A tap anywhere** is the next look (elite, eighties, le Brocquy, lo-fi, manga, sixties), and a tap on the last
+  one (sixties) goes on to the landscape. When the box goes to the desk by itself it opens on the first (elite). The look is kept in
+  `SETTINGS.TXT` (`desk = eighties`, `brocquy`, `lofi`, `manga`, `sixties` or `elite`; an old card's `gnomes` is read as
+  `eighties`). Keys: `K` the page, `L` the next look.
 - **By itself:** once a Mac has sent a line, the box goes to the desk when nothing has been played or touched for
   90 seconds, and to the landscape when notes arrive from the FM-1. Put up by hand while notes are coming, it
   stays until they stop. A Mac that has said nothing for five minutes no longer counts. **A box nobody feeds

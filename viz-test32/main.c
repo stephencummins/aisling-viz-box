@@ -1198,9 +1198,12 @@ static void show_cal(void) {
 // A clock, the weather and a few numbers that a program on the Mac sends down the cable as lines starting '!'
 // (desk.h). It takes the whole screen, as calibration does. The box goes to it by itself once a Mac is feeding it
 // and nothing has been played or touched for DESK_QUIET_MS, and leaves it for the landscape when notes arrive.
-// A tap on its clock goes to the landscape; a tap anywhere else is the next look. Keys K (the page) and L (look).
+// A tap is the next look, and after the last look the landscape. Keys K (the page) and L (look).
 #define DESK_QUIET_MS 90000u    // this long with no note and no touch: back to the desk
 #define DESK_FED_MS   300000u   // a Mac that has said nothing for this long isn't feeding it
+// (test 32) The order a tap goes round the looks: elite first (Stephen's word), then the others as desk.c has them.
+#define DESK_FIRST (DESK_THEMES - 1)
+#define DESK_LAST  (DESK_THEMES - 2)
 #define DESK_TICK_MS  100u    // a step of what moves on it (desk.c)
 static uint32_t desk_fed_ms, desk_tick_ms, desk_since_ms;
 static bool desk_fed;
@@ -1231,7 +1234,7 @@ static void show_desk(void) {
     desk_since_ms = now;
     desk_held = playing(now);
     desk_show(now);
-    say("screen: the desk, in the %s look (tap the clock for the landscape, anywhere else for the next look)",
+    say("screen: the desk, in the %s look (tap for the next look; after the last one, the landscape)",
         desk_theme_name());
 }
 static void desk_next_look(void) {
@@ -1254,7 +1257,9 @@ static void desk_poll(uint32_t now) {
         desk_touching = false;
         touch_last_ms = now;   // a touch, for the quiet that brings the desk back
         if (desk_reads < 2) return;
-        if (desk_ty < 104 && desk_tx < 300) want_screen = SCR_LAND;
+        // (test 32) A tap anywhere is the next look; a tap on the last one goes on to the landscape. (Until then a
+        // tap on the clock went straight to the landscape, and Stephen, tapping there, never saw the other looks.)
+        if (desk_theme() == DESK_LAST) want_screen = SCR_LAND;
         else desk_next_look();
     }
 }
@@ -1269,6 +1274,7 @@ static void desk_auto(uint32_t now) {
         }
     } else if ((screen == SCR_LAND || screen == SCR_FM1 || screen == SCR_FX || screen == SCR_XY) && desk_alive(now) &&
                !touching && !playing(now) && now - touch_last_ms >= DESK_QUIET_MS && want_screen < 0 && !demo) {
+        desk_set_theme(DESK_FIRST);   // (test 32) by itself it always opens on the first look
         want_screen = SCR_DESK;
         say("desk: nothing played or touched for %u seconds, so the desk", (unsigned)(DESK_QUIET_MS / 1000));
     }
