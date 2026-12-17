@@ -1,0 +1,48 @@
+# A profile for a firmware that isn't AISLING. Copy this file (any name ending .TXT, in this PROFILES folder),
+# take the # off the lines you want, and fill them in from your firmware's MIDI chart. With every line a note,
+# as it comes, the box reads it and uses nothing from it.
+#
+# Channels and items count from 1; CCs and program changes from 0, as most manuals write them.
+#
+# Which firmware it is for: the start of the name it gives the box (up to 4 match lines) ...
+#match = MY FIRMWARE
+# ... or, for one that doesn't answer the box at all, silent. With two or more silent profiles, a tap on the
+# firmware's name (the top row of its page) tries the next; SETTINGS.TXT's silent_profile remembers it.
+#match = silent
+#name = MY FIRMWARE
+#
+# The channel the box sends on (1 if not said)
+#channel = 1
+#
+# Which of the landscape's layers each channel's notes paint: drone, sequence, lead or sequence2
+# (or bog, fields, sky, hills). A channel not named paints by pitch.
+#layer 1 = drone
+#layer 10 = sequence
+#
+# The strip's eight cells: a name, and a program change or a CC and its value
+#piece 1 = SONG A, pc 0
+#piece 2 = SONG B, pc 1
+#piece 8 = STOP, cc 123 0
+#
+# The controls page (a tap on the firmware's page opens it): four faders, dragged up and down, 0-127.
+# start N: where it starts. follow: when the firmware sends this CC back (its own knob turned), the fader
+# moves with it. show N: the value shown 0-N, as the firmware shows it (0-127 if not said).
+#knob 1 = CUTOFF, cc 74
+#knob 2 = RES, cc 71, start 0
+#knob 3 = DRIVE, cc 72, follow, show 100
+#
+# For a firmware that speaks to the screen reader: the knobs' own names, when it says "HOME. A. B. C. D"
+# (the word before the names is yours to give), and the value it says after a name ("DRIVE 42")
+#names from reader = HOME
+#
+# The page's colours, as #RRGGBB: any of background, text, accent (a fader being moved, a switch on, the
+# fill below a fader) and fader (the track and the switches)
+#theme = background #101820, text #F3EAD7, accent #FF5F1F, fader #2A2230
+#
+# ... and up to ten switches along the bottom: a tap sends on (127 if not said), a second tap off (0)
+#effect 1 = DELAY, cc 80
+#effect 2 = HOLD, cc 64, on 127, off 0
+#
+# The landscape as a pad: dragged across, and up and down, 0-127 each
+#pad across = CUTOFF, cc 74
+#pad up = RES, cc 71

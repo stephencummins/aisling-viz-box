@@ -118,13 +118,18 @@ https://github.com/stephencummins/fm1-aisling
 
 ## The desk page's typefaces (from test 31)
 
-Three typefaces under the SIL Open Font License 1.1, from https://github.com/google/fonts. The font files and
-each one's licence are in `viz-test31/desk/fonts/`; `desk/make_assets.py` draws their glyphs into `desk_art.c`,
+Typefaces under the SIL Open Font License 1.1, from https://github.com/google/fonts. The font files and
+each one's licence are in `viz-test32/desk/fonts/` (build 31's three in `viz-test31/desk/fonts/`); `desk/make_assets.py` draws their glyphs into `desk_art.c`,
 which is built into the box's program.
 
-- Fredoka (the gnomes look): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+- Fredoka (the gnomes look of build 31; the sixties look's small hand): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 - Cormorant Garamond (the le Brocquy look): Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 - Jersey 10 (the lo-fi look): Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+- Bangers (the manga look): Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+- Comic Neue (the manga look): Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+- Orbitron (the eighties look): Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron)
+- Rajdhani (the eighties and elite looks): Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com)
+- Bagel Fat One (the sixties look): Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
 
 ## The C library and compiler support
 
