@@ -140,8 +140,8 @@ static const item_t SIXTIES[] = {
     {S_WX_LINE2, F_SMALL, 190, 289, 262, 0, PURPLE, 0},
 };
 // (test 32) Elite: Stephen's SMK-37 Elite. A grey panel, cream pads, orange knobs; the clock on its little screen.
-#define ORANGE RGB(238, 104, 46)
-#define RUST RGB(204, 78, 26)
+#define ORANGE RGB(210, 79, 24)
+#define RUST RGB(176, 62, 16)
 #define CREAM RGB(244, 240, 230)
 #define CHAR RGB(40, 41, 46)
 static const item_t ELITE[] = {

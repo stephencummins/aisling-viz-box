@@ -2,7 +2,8 @@
 
 Test 31 with **new looks for the desk page: manga, sixties and elite (an SMK-37 Elite: grey panel, cream pads,
 orange knobs, its faders riding), and eighties in place of gnomes.** Six in all; a tap anywhere but the clock goes
-round them (eighties, le Brocquy, lo-fi, manga, sixties, elite). In every look **Next has
+round them (elite, eighties, le Brocquy, lo-fi, manga, sixties), and the box opens on elite when it goes to the
+desk by itself. In every look **Next has
 a wide card of its own**, its title in the big face (a title of up to 39 letters is kept), with the two counts in
 two cards under it.
 
@@ -22,10 +23,14 @@ What is new in the code:
 - Two more shapes of light: a ring (3) and a daisy (4).
 - `SETTINGS.TXT`: `desk = manga` or `sixties`.
 - Typefaces: Bangers and Comic Neue (manga), Bagel Fat One (sixties), all OFL, in `desk/fonts`.
-- RAM: nothing more (the looks are tables and pictures in flash). Standard build `__end__` 0x2007e044, as test 31.
-  The file is 2.9 MB.
+- RAM: nothing more (the looks are tables and pictures in flash). Standard build `__end__` 0x2007e04c, 8 bytes above test 31
+  and below the limit (0x2007e280).
+  The file is 3.4 MB.
 
-Checked on the Mac (`zsh hosttests/test32/run.sh`): all five looks, as test 31's checks. **Not yet run on a board.**
+Checked on the Mac (`zsh hosttests/test32/run.sh`): all six looks, as test 31's checks.
+
+**On the board** (standard build, 15 and 16 Dec 2026): all six looks, the wide Next card and the order of the taps
+seen by Stephen. Released as voxbox-32. No HDMI build was made of this test.
 
 What follows is test 31's README, which still describes the page.
 

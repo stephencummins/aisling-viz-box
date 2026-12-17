@@ -118,8 +118,8 @@ https://github.com/stephencummins/fm1-aisling
 
 ## The desk page's typefaces (from test 31)
 
-Three typefaces under the SIL Open Font License 1.1, from https://github.com/google/fonts. The font files and
-each one's licence are in `viz-test31/desk/fonts/`; `desk/make_assets.py` draws their glyphs into `desk_art.c`,
+Typefaces under the SIL Open Font License 1.1, from https://github.com/google/fonts. The font files and
+each one's licence are in `viz-test32/desk/fonts/` (build 31's three in `viz-test31/desk/fonts/`); `desk/make_assets.py` draws their glyphs into `desk_art.c`,
 which is built into the box's program.
 
 - Fredoka (the gnomes look of build 31; the sixties look's small hand): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
